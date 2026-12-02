@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gálík příprava</title>
 <style>
-:root{--page:#5C0F1F;--bg:#faf7ee;--card:#fff;--ink:#1c1a14;--mut:#6b6556;--line:#e6dfc9;--blue:#7A1630;--red:#D82128;--grn:#14783d;--yel:#FDE100;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16140d;--card:#211e12;--ink:#f6f1dd;--mut:#b9b095;--line:#3b3520;--blue:#FDE100;--grn:#4cc27a;--inp:#1a170d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16140d;--card:#211e12;--ink:#f6f1dd;--mut:#b9b095;--line:#3b3520;--blue:#f2c200;--grn:#4cc27a;--inp:#1a170d;color-scheme:dark}
+:root{--page:#d6d8dc;--bg:#f3f3f4;--card:#fff;--ink:#1d1f22;--mut:#62666d;--line:#dcdde0;--blue:#D9570B;--red:#D82128;--grn:#14783d;--yel:#FDE100;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#17181a;--bg:#17181a;--card:#222428;--ink:#f1f1f2;--mut:#aeb1b7;--line:#3b3e44;--blue:#FF9A3C;--grn:#4cc27a;--inp:#1a1b1e;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#17181a;--bg:#17181a;--card:#222428;--ink:#f1f1f2;--mut:#aeb1b7;--line:#3b3e44;--blue:#FF9A3C;--grn:#4cc27a;--inp:#1a1b1e;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1180px;margin:0 auto;padding:16px}
-h1{color:var(--blue);text-shadow:0 2px 8px rgba(0,0,0,.45);letter-spacing:.04em;margin:0 0 14px;text-align:center;font-size:clamp(20px,5vw,30px);font-weight:800}
+h1{color:#C24A00;text-shadow:none;letter-spacing:.04em;margin:0 0 14px;text-align:center;font-size:clamp(20px,5vw,30px);font-weight:800}
 .tabs{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto}
 .tab{flex:1 0 auto;padding:12px 8px;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:800 12px system-ui;cursor:pointer}
 .tab[aria-selected=true]{background:var(--yel);border-color:var(--yel);color:#1a1400}
@@ -90,13 +90,18 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
 #ypw:fullscreen{display:flex;flex-direction:column;border-radius:0}
 #ypw:fullscreen .vid{flex:1;aspect-ratio:auto}
 #ypv{margin:0!important;border-radius:0!important}
-.ypb{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center;background:#0b1730;color:#fff;font-weight:800;font-size:12px}
+.ypb{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center;background:#26282c;color:#fff;font-weight:800;font-size:12px}
 .ypb .btn{padding:8px 10px;font-size:13px}
 #ypc{position:absolute;left:0;right:0;top:0;padding:10px 14px;background:rgba(10,20,50,.88);color:#fff;font-weight:700;display:none;z-index:3;pointer-events:none}
 #ypk{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;touch-action:none}
 .rtg{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
 .rtg .chip{width:100%;padding:8px 4px}
 .apc{min-width:150px;border:1px solid var(--line);border-radius:10px;padding:6px;flex:none}
+
+
+
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:var(--yel)}}
+:root[data-theme="dark"] h1{color:var(--yel)}
 </style>
 </head>
 <body>
@@ -105,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#f1d9dd">Tuto verzi vyvíjí Libor Gálík · VERZE 44</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 47</footer>
   </main>
 
   <script>
@@ -142,8 +147,18 @@ function find(id){return S.m.filter(function(m){return m.id===id})[0]}
 function side(m){return m.mine==='a'?1:0}
 function nm(m,i){return i?m.away:m.home}
 function go(v,id){clearTimeout(tmr);DR=null;view=v;cur=id||null;vsel=0;armed='';draw()}
+/* ---- Družstva (profily): každé má vlastní data v localStorage ---- */
+var TM=(function(){var d={cur:'d',list:[{id:'d',name:'Družstvo 1'}]};try{var x=JSON.parse(localStorage.getItem('gp-teams'));if(x&&x.list&&x.list.length){d=x;if(!d.list.some(function(t){return t.id===d.cur}))d.cur=d.list[0].id}}catch(e){}return d})();
+function tmKey(id){return id==='d'?'mojeutkani-v2':'mojeutkani-v2-'+id}
+function tmSave(){try{localStorage.setItem('gp-teams',JSON.stringify(TM))}catch(e){}}
+K=tmKey(TM.cur);
+function tmSwitch(id){if(id===TM.cur)return;sv();TM.cur=id;tmSave();K=tmKey(id);S={team:'Gálík příprava',my:'',m:[]};ld();if(!S.m.length&&S.team==='Gálík příprava')S.team=tmName(id);cur=null;sel={};DR=null;SELE=null;try{YT.built=false;YT.id=''}catch(e){}try{if(typeof lvScan==='function')lvScan()}catch(e){}go('list')}
+function tmAdd(name){name=(name||'').trim();if(!name)return;var id='t'+Date.now().toString(36);TM.list.push({id:id,name:name});tmSave();sv();TM.cur=id;tmSave();K=tmKey(id);S={team:name,my:'',m:[]};sv();cur=null;sel={};DR=null;SELE=null;go('list')}
+function tmName(id){var t=TM.list.filter(function(x){return x.id===id})[0];return t?t.name:''}
+function tmHtml(){if(TM.list.length<2)return'';return'<div style="display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap"><label for="tsel" style="margin:0;font-weight:700;font-size:12px;color:var(--ink)">DRUŽSTVO</label><select id="tsel" onchange="tmSwitch(this.value)" style="width:auto;min-width:160px;margin:0">'+TM.list.map(function(t){return'<option value="'+t.id+'"'+(t.id===TM.cur?' selected':'')+'>'+esc(t.name)+'</option>'}).join('')+'</select></div>'}
 function draw(){
   $('ttl').textContent=S.team.toUpperCase();
+  var tw=$('tsw');if(!tw){tw=document.createElement('div');tw.id='tsw';$('ttl').parentNode.insertBefore(tw,$('ttl'))}tw.innerHTML=tmHtml();
   var T=[['list','UTKÁNÍ'],['an','SCOUTING'],['pl','HRÁČKA'],['st','STATISTIKA'],['vyt','VYTÍŽENÍ'],['bk','ZÁLOHA']],t='';
   T.forEach(function(x){var on=view===x[0]||(view==='det'&&x[0]==='list');t+='<button class="tab" aria-selected="'+on+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'});
   $('tabs').innerHTML=t;
@@ -467,7 +482,8 @@ function adet(){var e=SELE,h='<div id="adet">';
   if(!e)return h+'<p class="mut" style="font-size:12px;margin:8px 0 0">Klepni na šipku – pod mapami se zobrazí detail akce a video.</p></div>';
   var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2),t=Math.round(e.vt+(+m.off||0)),st=Math.max(0,t-pre),ln='https://www.youtube.com/watch?v='+id+'&t='+st+'s',
   ht=({H:'tvrdý úder',P:'měkký úder (topspin)',T:'ulívka (tip)'})[e.h]||'',
-  pl=!id?'<p class="mut">Toto utkání nemá vložený odkaz na YouTube.</p>':okEmbed()?'<div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?start='+st+'&end='+(t+post)+'&autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="Akce"></iframe></div><a href="'+ln+'" target="_blank" rel="noopener">Otevřít v YouTube v čase akce ↗</a>':noEmb(ln);
+  lvv=LVID[m.id],
+  pl=lvv?'<div class="vid"><video src="'+lvv.url+'" controls autoplay playsinline style="width:100%;height:100%;background:#000" onloadedmetadata="this.currentTime='+st+';this.play()" ontimeupdate="if(this.currentTime>='+(t+post)+'){this.pause();this.ontimeupdate=null}"></video></div><div class="mut" style="font-size:12px">Video z disku ('+esc(lvv.name)+') · čas '+st+' s</div>':!id?'<p class="mut">Toto utkání nemá vložený odkaz na YouTube ani video z disku.</p>':okEmbed()?'<div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?start='+st+'&end='+(t+post)+'&autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="Akce"></iframe></div><a href="'+ln+'" target="_blank" rel="noopener">Otevřít v YouTube v čase akce ↗</a>':noEmb(ln);
   return h+'<div style="margin-top:12px;padding:12px;border:2px solid var(--yel);border-radius:12px"><div style="margin-bottom:8px"><b>'+SK[e.k]+'</b> · #'+e.p+' '+esc(pname(e))+' · '+(EVN[e.e]||esc(e.e))+' ('+esc(e.e)+')'+(e.k==='A'&&e.c?' · kód '+esc(e.c):'')+(ht?' · '+ht:'')+' · Set '+e.s+' · stav '+esc(e.sc)+'</div>'+pl+'<div style="margin-top:8px"><button class="btn" onclick="SELE=null;go2()">Zavřít detail</button></div></div></div>'}
 function jt(i,k){var h=Math.imul(i*2+k+1,2654435761);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return((h>>>0)%1000)/1000-.5}
 function mapSvg(L,kind){
@@ -812,7 +828,7 @@ function vAn(){
   $('v').innerHTML=h;
 }
 
-function ytl(e){var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2);if(!id)return'';return'<a class="ytl" title="Otevřít na YouTube" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.youtube.com/watch?v='+id+'&t='+Math.max(0,Math.round(e.vt+(+m.off||0))-pre)+'s">↗</a>'}
+function ytl(e){var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2);if(!id||LVID[m.id])return'';return'<a class="ytl" title="Otevřít na YouTube" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.youtube.com/watch?v='+id+'&t='+Math.max(0,Math.round(e.vt+(+m.off||0))-pre)+'s">↗</a>'}
 function mapPlay(j){var e=MAPE[j];if(!e)return;SELE=e;go2();setTimeout(function(){var d=$('adet');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
 function kst(){var a=-pre;return a>0?'+'+a+' s':a<0?'−'+(-a)+' s':'0 s'}
 function adj(k,d){var a=pre,b=post;if(k==='st'){a=pre-d;b=post+d}else if(k==='len'){b=post+d}if(a<-60||a>120||a+b<1||a+b>180)return;pre=a;post=b;var x=$('kst'),y=$('kln');if(x)x.textContent=kst();if(y)y.textContent=(pre+post)+' s';if(typeof YI!=='undefined'&&YI>=0&&$('ypw'))playEv(YI);else klen()}
@@ -833,25 +849,27 @@ function dk(i){DR=DL[i];shown=60;go2();setTimeout(function(){var e=$('vsec');if(
 var QT='',QR=null;
 var QEX=['blokař 12 zóna 4,3,2 útok soupeře zóna 4','hráč 7 zóna 2 útok soupeře zóna 2 typ V5 X5','hráč 12 zóna 4 3 2 útok soupeře X5 po příjmu ++ a +','hráč 5 zóna 3 útok soupeře po obraně +'];
 function qnorm(s){var t=String(s||'').toLowerCase();try{t=t.normalize('NFD').replace(/[̀-ͯ]/g,'')}catch(e){}return t}
-function qzones(txt){var z=[],out=txt.replace(/\bzon\w*\s*((?:\d+[\s,;]*(?:a\s+|nebo\s+)?)+)/g,function(all,l){(l.match(/\d/g)||[]).forEach(function(d){if(+d>=1&&+d<=9&&z.indexOf(+d)<0)z.push(+d)});return' '});return{z:z,t:out}}
+function qzones(txt){var z=[],out=txt.replace(/\b(?:zon\w*|poz\w*|postaven\w*|z)\s*((?:\d+[\s,;]*(?:a\s+|nebo\s+)?)+)/g,function(all,l){(l.match(/\d/g)||[]).forEach(function(d){if(+d>=1&&+d<=9&&z.indexOf(+d)<0)z.push(+d)});return' '});return{z:z,t:out}}
 function qparse(q){
   var W={jedna:1,jedno:1,dve:2,dva:2,tri:3,ctyri:4,ctyry:4,pet:5,sest:6};
-  var s=' '+qnorm(q).replace(/\b(jedna|jedno|dve|dva|tri|ctyri|ctyry|pet|sest)\b/g,function(w){return W[w]})+' ';
-  var ix=s.search(/\butok\w*/),left=ix<0?s:s.slice(0,ix),right=ix<0?'':s.slice(ix),P={pl:null,pz:[],az:[],codes:[],prev:null,fs:0,err:''};
+  var s=' '+qnorm(q).replace(/\b(jedna|jedno|dve|dva|tri|ctyri|ctyry|pet|sest)\b/g,function(w){return W[w]}).replace(/perfekt\w*|vynikaj\w*/g,' ++ ').replace(/pozitivn\w*/g,' + ').replace(/negativn\w*/g,' - ').replace(/chyb\w*/g,' = ').replace(/\bcis(?:lo|\.)?\s*/g,' ').replace(/#(\d)/g,' $1')+' ';
+  var ix=s.search(/\b(?:utok|utoc|souper|protivnik|protihrac)\w*/),left=ix<0?s.replace(/\b[a-z]\s?\d\b/g,' ').replace(/\bset\s*\d/g,' '):s.slice(0,ix),right=ix<0?s:s.slice(ix),P={pl:null,pz:[],az:[],codes:[],prev:null,fs:0,err:''};
   var zl=qzones(left);P.pz=zl.z;var pm=zl.t.match(/\b(\d{1,3})\b/);if(pm)P.pl=+pm[1];
-  var mm=right.match(/\bpo\s+(prihrav\w*|prijm\w*|prijem\w*|obran\w*|nahrav\w*|freeball\w*|fb)\s*((?:\s*(?:[#+!\/=\-]+|\ba\b|nebo|,|;))*)/);
+  var mm=right.match(/\b(?:po|za|na|pri)\s+(prihrav\w*|prijm\w*|prijem\w*|obran\w*|nahrav\w*|freeball\w*|fb)\s*((?:\s*(?:[#+!\/=\-]+|\ba\b|nebo|,|;))*)/);
   if(mm){var w=mm[1],sk=/^(prihrav|prijm|prijem)/.test(w)?'R':/^obran/.test(w)?'D':/^nahrav/.test(w)?'E':'F',ev=[];
     (mm[2].match(/[#+!\/=\-]+/g)||[]).forEach(function(t){if(/^\++$/.test(t)&&t.length>=2){if(ev.indexOf('#')<0)ev.push('#')}else t.split('').forEach(function(c){if(ev.indexOf(c)<0)ev.push(c)})});
     P.prev={sk:sk,ev:ev};right=right.replace(mm[0],' ')}
   var sm=right.match(/\bset\s*(\d)\b/);if(sm){P.fs=+sm[1];right=right.replace(sm[0],' ')}
   var zr=qzones(right);P.az=zr.z;right=zr.t;
+  P.pre=[];var c1,r1=/\b(?:typ|kod)\s+([a-z])\b(?!\s?\d)/g;while((c1=r1.exec(right))){var L1=c1[1].toUpperCase();if(P.pre.indexOf(L1)<0)P.pre.push(L1)}right=right.replace(r1,' ');
   var cm,re=/\b([a-z])\s?(\d)\b/g;while((cm=re.exec(right))){var c=(cm[1]+cm[2]).toUpperCase();if(P.codes.indexOf(c)<0)P.codes.push(c)}
-  if(P.pl===null&&!P.az.length&&!P.codes.length&&!P.prev&&!P.fs)P.err='Napiš například: blokař 12 zóna 4,3,2 útok soupeře zóna 4';
-  else if(P.pl===null&&P.pz.length)P.err='Zadej číslo hráčky (například: blokař 12 zóna 4,3,2 …).';
+  if(ix<0&&P.pl!==null)P.az=[];
+  if(P.pl===null&&P.pz.length){if(!P.az.length)P.az=P.pz;P.pz=[]}
+  if(P.pl===null&&!P.az.length&&!P.codes.length&&!P.pre.length&&!P.prev&&!P.fs)P.err='Napiš třeba: hráč 12 zóna 4,3,2 útok soupeře zóna 4 – stačí i méně slov, např. „zóna 4 po příjmu +“ nebo „12 útok V5“.';
   return P}
 function qdesc(P,ms){var m0=ms[0],sd=m0?side(m0):0,nmx=P.pl!==null&&m0&&m0.pl&&m0.pl[sd?'a':'h'][P.pl];
   var a=[];if(P.pl!==null)a.push('hráčka <b>#'+P.pl+(nmx?' '+esc(nmx):'')+'</b>'+(P.pz.length?' v postavení <b>'+P.pz.join(', ')+'</b>':' (na hřišti, kdekoliv)'));
-  var b=[];if(P.az.length)b.push('ze zóny <b>'+P.az.join(', ')+'</b>');if(P.codes.length)b.push('kód <b>'+P.codes.join(', ')+'</b>');
+  var b=[];if(P.az.length)b.push('ze zóny <b>'+P.az.join(', ')+'</b>');if(P.codes.length||P.pre.length)b.push('kód <b>'+P.codes.concat(P.pre.map(function(c){return c+'*'})).join(', ')+'</b>');
   if(P.prev)b.push('po '+({R:'příjmu',D:'obraně',E:'nahrávce',F:'freeballu'})[P.prev.sk]+(P.prev.ev.length?' <b>'+P.prev.ev.map(function(c){return c==='#'?'++':c}).join(' / ')+'</b>':''));
   if(P.fs)b.push('set <b>'+P.fs+'</b>');
   a.push('útok soupeře'+(b.length?' '+b.join(' · '):''));return a.join(' · ')}
@@ -867,7 +885,7 @@ function qsearch(q,ms){
     var add=function(o){var k=m.id+'|'+o.n;if(!seen[k]){seen[k]=1;out.push(o)}};
     for(i=0;i<n;i++){var a=ev[i];if(a[0]!==opp||a[2]!=='A')continue;
       if(P.fs&&a[5]!==P.fs)continue;
-      if(P.codes.length&&P.codes.indexOf(String(a[12]||'').toUpperCase())<0)continue;
+      if(P.codes.length||P.pre.length){var ac=String(a[12]||'').toUpperCase();if(!P.codes.some(function(c){return ac===c})&&!P.pre.some(function(c){return ac.charAt(0)===c}))continue}
       if(P.az.length){var z=+a[6];z=({7:5,8:6,9:1})[z]||z;if(P.az.indexOf(z)<0)continue}
       if(P.prev){var q=i-1;if(q>=rs[i]&&ev[q][0]===opp&&ev[q][2]==='E'&&P.prev.sk!=='E')q--;
         if(q<rs[i])continue;var pe=ev[q];if(pe[0]!==opp||pe[2]!==P.prev.sk)continue;if(P.prev.ev.length&&P.prev.ev.indexOf(pe[4])<0)continue}
@@ -880,6 +898,12 @@ function qsearch(q,ms){
   return{P:P,ev:out,na:na,miss:miss,cnt:cnt,q:q}}
 function qrun(v){QT=(v!=null?v:($('qt')||{}).value)||'';var ms=S.m.filter(function(m){return sel[m.id]});QR=qsearch(QT,ms);QR.ms=ms;DR=null;mtab='qs';shown=60;SELE=null;go2();
   setTimeout(function(){var e=$('vsec')||$('qres');if(e&&e.scrollIntoView)e.scrollIntoView();if(QR&&QR.ev&&QR.ev.length&&LST[0]&&hasVid(LST[0].m))playAll()},60)}
+var QE=null;
+function qsv(){var t=(($('qt')||{}).value||'').trim();if(!t)return;QT=t;S.qs=S.qs||[];if(QE){var o=S.qs.filter(function(x){return x.id===QE})[0];if(o)o.t=t;QE=null}else if(!S.qs.some(function(x){return x.t===t}))S.qs.push({id:Date.now().toString(36),t:t});sv();go2()}
+function qload(id){var o=(S.qs||[]).filter(function(x){return x.id===id})[0];if(o)qrun(o.t)}
+function qedit(id){var o=(S.qs||[]).filter(function(x){return x.id===id})[0];if(!o)return;QE=id;QT=o.t;go2();setTimeout(function(){var t=$('qt');if(t){t.focus();t.scrollIntoView({block:'center'})}},50)}
+function qdel(id){S.qs=(S.qs||[]).filter(function(x){return x.id!==id});if(QE===id)QE=null;sv();go2()}
+function qcancel(){QE=null;go2()}
 function qclear(){QR=null;go2()}
 function qex(i){QT=QEX[i];var t=$('qt');if(t)t.value=QT}
 function qcard(ms){
@@ -890,9 +914,10 @@ function qcard(ms){
       r='<div id="qres" style="margin-top:10px"><div style="font-size:13px">Rozumím: '+qdesc(QR.P,ms)+'</div><div style="margin-top:6px;font-size:14px">Nalezeno útoků soupeře: <b>'+QR.na+'</b>'+(QR.P.pl!==null?' · akce hráčky: '+(br||'<b>0</b>'):'')+'</div>'+
         (QR.miss.length?'<p class="er" style="font-size:12px;margin:6px 0 0">U utkání '+esc(QR.miss.join(', '))+' chybí postavení hráček na hřišti. Nahraj jeho .dvw znovu v kartě UTKÁNÍ.</p>':'')+
         (QR.na===0&&!QR.miss.length?'<p class="mut" style="font-size:12px;margin:6px 0 0">Nic nenalezeno. Zkus méně podmínek (třeba jen číslo hráčky a zónu).</p>':'')+'</div>'}}
-  return'<div class="row" style="align-items:stretch"><input id="qt" value="'+esc(QT)+'" placeholder="např. blokař 12 zóna 4,3,2 útok soupeře zóna 4 typ V5 X5 po příjmu ++" style="flex:1;min-width:220px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();qrun(this.value)}"><button class="btn pri" onclick="qrun()">HLEDAT</button>'+(QR?'<button class="btn" onclick="qclear()">✕ ZRUŠIT</button>':'')+'</div>'+
+  return'<div class="row" style="align-items:stretch"><input id="qt" value="'+esc(QT)+'" placeholder="např. blokař 12 zóna 4,3,2 útok soupeře zóna 4 typ V5 X5 po příjmu ++" style="flex:1;min-width:220px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();qrun(this.value)}"><button class="btn pri" onclick="qrun()">HLEDAT</button><button class="btn" title="Uložit větu do seznamu uložených" onclick="qsave()">'+(QE?'💾 ULOŽIT ZMĚNU':'💾 ULOŽIT')+'</button>'+(QE?'<button class="btn" onclick="qcancel()">ZRUŠIT ÚPRAVU</button>':'')+(QR?'<button class="btn" onclick="qclear()">✕ ZRUŠIT</button>':'')+'</div>'+
     '<div class="row" style="margin-top:8px">'+QEX.map(function(t,i){return'<button class="chip" style="font-size:12px" onclick="qex('+i+')">'+esc(t)+'</button>'}).join('')+'</div>'+
-    '<p class="mut" style="font-size:12px;margin:8px 0 0">Zóna hráčky = její postavení na hřišti (1–6) při útoku soupeře. Útok: zóna, kód z DataVolley (V5, X1 …), „po příjmu/obraně/nahrávce“ s hodnocením (++ perfektní, + pozitivní, ! , - , / , =). Hledá se ve vybraných utkáních.</p>'+r}
+    ((S.qs||[]).length?'<div style="margin-top:10px"><b style="font-size:12px">MOJE ULOŽENÉ VĚTY</b>'+S.qs.map(function(o){return'<div class="row" style="margin:4px 0;flex-wrap:nowrap;gap:6px"><button class="chip" style="flex:1;text-align:left;font-size:12px;white-space:normal'+(QE===o.id?';border-color:var(--yel)':'')+'" onclick="qload(\''+o.id+'\')">'+esc(o.t)+'</button><button class="btn" title="Upravit" style="padding:6px 10px" onclick="qedit(\''+o.id+'\')">✎</button><button class="btn dg" title="Smazat" style="padding:6px 10px" onclick="qdel(\''+o.id+'\')">✕</button></div>'}).join('')+'</div>':'')+
+    '<p class="mut" style="font-size:12px;margin:8px 0 0">Zóna hráčky = její postavení na hřišti (1–6) při útoku soupeře. Útok: zóna, kód z DataVolley (V5, X1 …), „po příjmu/obraně/nahrávce“ s hodnocením (++ perfektní, + pozitivní, ! , - , / , =). Hledá se ve vybraných utkáních. Slova nemusí být přesná: stačí „hráč 12 zóna 4 útok soupeře“, „zóna 4 po příjmu +“, „typ V“ (všechny kódy V), „perfektní/pozitivní/chyba“. Větu si můžeš uložit (💾), upravit (✎) nebo smazat (✕).</p>'+r}
 
 /* ---------- Přehrávač akcí: ovládání přes YouTube postMessage, kreslení, komentáře, export, klávesové zkratky ---------- */
 /* Zkratky: Mezerník start/stop · Enter další akce · Backspace předchozí · Esc celá obrazovka pryč · ↑ 1 s vpřed · ↓ 1 s zpět · ← snímek zpět · → snímek vpřed · Num +/−/0 zoom · Num 4/6/8/2 posun */
@@ -997,7 +1022,7 @@ function kplayer(src,loc){
 function kmain(){
   var B=function(id,t,fn,x,pr){return'<button class="btn"'+(id?' id="'+id+'"':'')+(pr!=null?' aria-pressed="'+pr+'"':'')+' title="'+t+'" onclick="'+fn+'">'+x+'</button>'},
     SEC=function(l,x){return'<span class="ksec"><small class="kl">'+l+'</small>'+x+'</span>'};
-  return'<style>.ksec{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px 5px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.05);position:relative}.ksec>.kl{position:absolute;top:-7px;left:8px;background:#0b1730;padding:0 4px;font-size:9px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}.ypb{row-gap:12px;gap:5px;padding:6px 8px}.ypb .btn{padding:4px 6px;font-size:11px;min-width:0;line-height:1.1}.ypb .ksec{gap:4px;padding:3px 6px 4px}.kprow{display:flex;align-items:center;gap:6px;flex:0 1 150px;min-width:70px}.ypb .ksec{flex:0 0 auto;min-width:50px;justify-content:center}.kprow input[type=range]{flex:1;min-width:60px;width:100%}.kspd{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.kspd small{font-size:9px;opacity:.8}.ypb.kfs .ksec{flex-wrap:nowrap}.ypb.kc1 .btn{padding:3px 5px;font-size:10.5px}.ypb.kc1 .ksec{gap:3px;padding:2px 4px 3px}.ypb.kc2 .btn{padding:3px 4px;font-size:10px}.ypb.kc3 .btn{padding:2px 3px;font-size:9px}.ypb.kc3 .ksec{gap:2px;padding:1px 3px}.ypb.kc3 .kspd small,.ypb.kc3 .ksec>.kl{display:none}.ypb.kc3 .kprow{min-width:30px;flex-basis:90px}.ypb.kc3 .kprow b{font-size:10px}.ypb.kc2 .ksec{gap:2px;padding:2px 3px}.ypb.kc2 .kspd small{display:none}.ypb.kc2 .kprow{min-width:36px}</style>'+
+  return'<style>.ksec{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px 5px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.05);position:relative}.ksec>.kl{position:absolute;top:-7px;left:8px;background:#26282c;padding:0 4px;font-size:9px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}.ypb{row-gap:12px;gap:5px;padding:6px 8px}.ypb .btn{padding:4px 6px;font-size:11px;min-width:0;line-height:1.1}.ypb .ksec{gap:4px;padding:3px 6px 4px}.kprow{display:flex;align-items:center;gap:6px;flex:0 1 150px;min-width:70px}.ypb .ksec{flex:0 0 auto;min-width:50px;justify-content:center}.kprow input[type=range]{flex:1;min-width:60px;width:100%}.kspd{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.kspd small{font-size:9px;opacity:.8}.ypb.kfs .ksec{flex-wrap:nowrap}.ypb.kc1 .btn{padding:3px 5px;font-size:10.5px}.ypb.kc1 .ksec{gap:3px;padding:2px 4px 3px}.ypb.kc2 .btn{padding:3px 4px;font-size:10px}.ypb.kc3 .btn{padding:2px 3px;font-size:9px}.ypb.kc3 .ksec{gap:2px;padding:1px 3px}.ypb.kc3 .kspd small,.ypb.kc3 .ksec>.kl{display:none}.ypb.kc3 .kprow{min-width:30px;flex-basis:90px}.ypb.kc3 .kprow b{font-size:10px}.ypb.kc2 .ksec{gap:2px;padding:2px 3px}.ypb.kc2 .kspd small{display:none}.ypb.kc2 .kprow{min-width:36px}</style>'+
   '<div class="kprow"><input type="range" id="kprg" min="0" max="1000" value="0" title="Posuvník klipu – táhni pro posun" onpointerdown="kdrag=1" oninput="kseek(this.value)" onchange="kdrag=0;this.blur()" onpointerup="kdrag=0"><b id="klen" title="Uplynulo / délka klipu">0 / '+(pre+post)+' s</b></div>'+
   SEC('Přehrávání',B('kpp','Přehrát / pozastavit (Mezerník)','ktoggle()','▶')+B('','Stop – zpět na začátek akce','kstop()','■')+B('','Předchozí akce (Backspace)','nextEv(-1)','⏮')+B('','Další akce (Enter)','nextEv(1)','⏭')+B('kfp','Krokování po snímcích (← →, kolečko myši): klikni pro přepnutí 30 / 60 snímků za sekundu podle videa','kfps()',kfpt()))+
   SEC('Režim a časovač klipu',B('kpa','Přehrát všechny akce v řadě (klik znovu = zastavit)','kall()','▶▶',!!YT.all)+B('klp','Smyčka: zapnuto = klip se opakuje, vypnuto = po konci klipu se zastaví','kloopT()','🔁',kloop)+B('kwh','Přehrávat celou akci (od podání po konec výměny) místo klipu daného časy začátek / délka','kwholeT()','▭ CELÁ AKCE',kwhole)+
@@ -1354,7 +1379,9 @@ function vSt(){
 /* ===== tab-zaloha.js ===== */
 /* ---------- Karta Záloha a nastavení ---------- */
 function vBk(){
-  $('v').innerHTML='<div class="card"><h2>NADPIS APLIKACE</h2><input value="'+esc(S.team)+'" onchange="S.team=this.value||\'Gálík příprava\';sv();$(\'ttl\').textContent=S.team.toUpperCase()"></div>'+
+  var tl=TM.list.map(function(t){return'<div class="row" style="margin:4px 0"><b style="min-width:140px">'+esc(t.name)+(t.id===TM.cur?' ✓':'')+'</b>'+(t.id===TM.cur?'':'<button class="btn" onclick="tmSwitch(\''+t.id+'\')">PŘEPNOUT</button>')+'<button class="btn" onclick="tmRen(\''+t.id+'\')">PŘEJMENOVAT</button>'+(TM.list.length>1?'<button class="btn dg" onclick="tmDel(\''+t.id+'\')">'+(armed==='t'+t.id?'OPRAVDU SMAZAT?':'SMAZAT')+'</button>':'')+'</div>'}).join('');
+  $('v').innerHTML='<div class="card"><h2>DRUŽSTVA</h2><p class="mut">Každé družstvo má vlastní utkání, nastavení i zálohu. Přepínač se objeví nahoře u názvu, jakmile máš víc než jedno družstvo.</p>'+tl+'<div class="row" style="margin-top:8px"><input id="tn" placeholder="Název nového družstva" style="flex:1;min-width:160px"><button class="btn pri" onclick="tmAdd($(\'tn\').value)">+ PŘIDAT DRUŽSTVO</button></div></div>'+
+  '<div class="card"><h2>NADPIS APLIKACE</h2><input value="'+esc(S.team)+'" onchange="S.team=this.value||\'Gálík příprava\';sv();$(\'ttl\').textContent=S.team.toUpperCase()"></div>'+
   '<div class="card"><h2>MOJE DRUŽSTVO V SOUBORECH DATAVOLLEY</h2><p class="mut">Napiš název tak, jak je v souborech (stačí část, např. Dukla). U nově nahraných utkání se podle toho sama nastaví tvoje strana.</p><input value="'+esc(S.my)+'" placeholder="např. Dukla Liberec" onchange="S.my=this.value.trim();sv()"><div class="row" style="margin-top:8px"><button class="btn pri" onclick="var c=0;S.m.forEach(function(m){if(autoMine(m))c++});sv();$(\'am\').textContent=\'Nastaveno u \'+c+\' z \'+S.m.length+\' utkání\'">POUŽÍT U VŠECH UTKÁNÍ</button><span class="ok" id="am"></span></div></div>'+
   '<div class="card"><h2>ZÁLOHA DAT</h2><p class="mut">Data jsou jen v tomto prohlížeči. Zkopíruj text a ulož ho do souboru nebo e-mailu. U více utkání může být dlouhý.</p><textarea id="ex" readonly>'+esc(JSON.stringify(S))+'</textarea><div class="row" style="margin-top:8px"><button class="btn pri" onclick="cp()">KOPÍROVAT ZÁLOHU</button><span class="ok" id="cm"></span></div></div>'+
   '<div class="card"><h2>OBNOVIT ZE ZÁLOHY</h2><textarea id="im" placeholder="Vlož sem zálohu…"></textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="rst()">OBNOVIT (PŘEPÍŠE DATA)</button><span id="im2"></span></div></div>'+
@@ -1363,6 +1390,9 @@ function vBk(){
 function cp(){var t=$('ex');t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(t.value);ok=true}}catch(e){}$('cm').textContent=ok?'Zkopírováno':'Označeno – zkopíruj ručně'}
 function rst(){try{var x=JSON.parse($('im').value);if(!x||!Array.isArray(x.m))throw 0;S=x;sv();$('ttl').textContent=S.team.toUpperCase();$('im2').className='ok';$('im2').textContent='Obnoveno ('+S.m.length+' utkání)'}catch(e){$('im2').className='er';$('im2').textContent='Záloha není platná'}}
 function wipe(){if(armed!=='all'){armed='all';vBk();return}S.m=[];sv();go('list')}
+
+function tmRen(id){var t=TM.list.filter(function(x){return x.id===id})[0];var n=prompt('Nový název družstva:',t.name);if(n&&n.trim()){t.name=n.trim();tmSave();draw()}}
+function tmDel(id){if(armed!=='t'+id){armed='t'+id;vBk();return}armed='';try{localStorage.removeItem(tmKey(id))}catch(e){}TM.list=TM.list.filter(function(x){return x.id!==id});if(TM.cur===id){TM.cur=TM.list[0].id;tmSave();K=tmKey(TM.cur);S={team:'Gálík příprava',my:'',m:[]};ld();cur=null;sel={};go('bk')}else{tmSave();vBk()}}
 
 </script>
 <script>
