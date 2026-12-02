@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 47</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 49</footer>
   </main>
 
   <script>
@@ -478,8 +478,9 @@ function tcnt(E,k){var L=E.filter(e=>e.k===k);if(!L.length||(k!=='A'&&k!=='S'))r
   var pt=Object.keys(lab).filter(t=>g[t]||k==='A').map(t=>it(lab[t],g[t]||[]));
   if(o.length)pt.push(it('Ostatní / nezadáno',o));
   return'<div style="text-align:center;font-size:13px;margin-top:6px">'+pt.join(' · ')+'</div>'+(k==='A'&&L.length===o.length?'<div class="mut" style="text-align:center;font-size:12px">Typ úderu (tvrdý / ulívka) není v tomto zápisu zadán.</div>':'')}
+var SELX=false;
 function adet(){var e=SELE,h='<div id="adet">';
-  if(!e)return h+'<p class="mut" style="font-size:12px;margin:8px 0 0">Klepni na šipku – pod mapami se zobrazí detail akce a video.</p></div>';
+  if(!e||!SELX)return h+'<p class="mut" style="font-size:12px;margin:8px 0 0">Klepni na šipku – akce se spustí v přehrávači „AKCE A VIDEO“ pod mapami (kreslení, komentáře, míč 3 b., export).</p></div>';
   var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2),t=Math.round(e.vt+(+m.off||0)),st=Math.max(0,t-pre),ln='https://www.youtube.com/watch?v='+id+'&t='+st+'s',
   ht=({H:'tvrdý úder',P:'měkký úder (topspin)',T:'ulívka (tip)'})[e.h]||'',
   lvv=LVID[m.id],
@@ -829,7 +830,10 @@ function vAn(){
 }
 
 function ytl(e){var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2);if(!id||LVID[m.id])return'';return'<a class="ytl" title="Otevřít na YouTube" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.youtube.com/watch?v='+id+'&t='+Math.max(0,Math.round(e.vt+(+m.off||0))-pre)+'s">↗</a>'}
-function mapPlay(j){var e=MAPE[j];if(!e)return;SELE=e;go2();setTimeout(function(){var d=$('adet');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
+function mapPlay(j){var e=MAPE[j];if(!e)return;SELE=e;SELX=false;stopP();go2();
+  var i=-1;LST.forEach(function(x,k){if(i<0&&x.m===e.m&&x.n===e.n)i=k});
+  if(i<0){SELX=true;go2();setTimeout(function(){var d=$('adet');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})},60);return}
+  setTimeout(function(){var v=$('vsec');if(v&&v.scrollIntoView)v.scrollIntoView({behavior:'smooth',block:'start'});playEv(i);var r=$('ev'+i);if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest'})},60)}
 function kst(){var a=-pre;return a>0?'+'+a+' s':a<0?'−'+(-a)+' s':'0 s'}
 function adj(k,d){var a=pre,b=post;if(k==='st'){a=pre-d;b=post+d}else if(k==='len'){b=post+d}if(a<-60||a>120||a+b<1||a+b>180)return;pre=a;post=b;var x=$('kst'),y=$('kln');if(x)x.textContent=kst();if(y)y.textContent=(pre+post)+' s';if(typeof YI!=='undefined'&&YI>=0&&$('ypw'))playEv(YI);else klen()}
 function tg(id){sel[id]=!sel[id];fpl='';dstt='';dset=0;fset=0;shown=60;DR=null;QR=null;SELE=null;draw3()}
@@ -1133,7 +1137,64 @@ function xexp(){
   L.forEach(function(e,i){var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2),t=Math.max(0,Math.round(e.vt+(+m.off||0))-pre),a=annOf(evKey(e));
     T+=(i+1)+'. '+SK[e.k]+' · #'+e.p+' '+pname(e)+' · '+elab(e)+' · Set '+e.s+' · stav '+e.sc+' · '+m.home+' – '+m.away+' ('+fd(m.date)+')\n'+(id?'   Video: https://www.youtube.com/watch?v='+id+'&t='+t+'s\n':'   Video: (utkání nemá odkaz)\n')+(a&&a.c?'   Komentář: '+a.c+'\n':'')+(a&&a.d.length?'   Kresba: '+a.d.length+' objektů (je uložená v aplikaci u akce)\n':'')+'\n'});
   XTXT=T;
-  o.innerHTML='<div class="card" style="margin:8px 0"><textarea id="xta" readonly style="height:150px">'+esc(T)+'</textarea><div class="row" style="margin-top:6px"><button class="btn pri" onclick="xcopy()">KOPÍROVAT</button><button class="btn" onclick="xdl()">STÁHNOUT .TXT</button><button class="btn" onclick="$(\'xo\').innerHTML=\'\'">ZAVŘÍT</button><span class="ok" id="xm"></span></div><p class="mut" style="font-size:12px;margin:6px 0 0">Samotné video se z YouTube stáhnout nedá. Export obsahuje odkazy na jednotlivé akce v čase a tvoje komentáře.</p></div>'}
+  o.innerHTML='<div class="card" style="margin:8px 0"><textarea id="xta" readonly style="height:150px">'+esc(T)+'</textarea><div class="row" style="margin-top:6px"><button class="btn pri" onclick="xcopy()">KOPÍROVAT</button><button class="btn" onclick="xdl()">STÁHNOUT .TXT</button><button class="btn pri" id="vxb" onclick="vexp()" title="Uloží vybrané akce z videa na disku do jednoho souboru i s názvem akce, kresbami a komentářem">🎬 EXPORTOVAT VIDEO</button><button class="btn dg" id="vxc" hidden onclick="vxCancel()">ZRUŠIT</button><button class="btn" onclick="$(\'xo\').innerHTML=\'\'">ZAVŘÍT</button><span class="ok" id="xm"></span></div><div id="vxs" class="ok" style="margin-top:6px;font-size:13px"></div><div id="vxr"></div><p class="mut" style="font-size:12px;margin:6px 0 0">🎬 Export videa funguje u utkání s videem z disku (karta UTKÁNÍ → 💾). Nahrává se v reálném čase (každá akce ≈ délka klipu + 1 s úvodní karta), v souboru je název akce, tvoje kresby a komentář. Během nahrávání nech kartu otevřenou. Samotné video se z YouTube stáhnout nedá. Export obsahuje odkazy na jednotlivé akce v čase a tvoje komentáře.</p></div>'}
+/* ---------- Export videa z disku: vystřižené akce + název akce + kresby + komentář → jeden soubor ---------- */
+var VXC=false,VXB=false,VXU=null;
+function vxMsg(t,er){var o=$('vxs');if(o){o.className=er?'er':'ok';o.textContent=t}}
+function vxWait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function vxOnce(el,ev,ms){return new Promise(function(res){var d=false,f=function(){if(d)return;d=true;el.removeEventListener(ev,f);res()};el.addEventListener(ev,f);setTimeout(f,ms)})}
+function vxWrap(g,t,x,y,mw,lh){var w=String(t).split(/\s+/),l='';w.forEach(function(q){var n=l?l+' '+q:q;if(g.measureText(n).width>mw&&l){g.fillText(l,x,y);y+=lh;l=q}else l=n});if(l){g.fillText(l,x,y);y+=lh}return y}
+function vxFrame(g,W,H,e,v,cap,sub){
+  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  if(v&&v.videoWidth){var sc=Math.min(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*sc,dh=v.videoHeight*sc;g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh)}
+  var a=annOf(evKey(e));g.save();(S.annAll||[]).concat(a&&a.d?a.d:[]).forEach(function(sh){kshape(g,sh,W,H)});g.restore();
+  g.setLineDash([]);g.textAlign='left';g.textBaseline='alphabetic';
+  var cm=a&&a.c?a.c:'';g.font='bold 26px system-ui,Arial,sans-serif';
+  var lines=1+(sub?1:0),h=14+lines*34,cl=[];
+  if(cm){g.font='22px system-ui,Arial,sans-serif';var w=cm.split(/\s+/),l='';w.forEach(function(q){var n=l?l+' '+q:q;if(g.measureText(n).width>W-60&&l){cl.push(l);l=q}else l=n});if(l)cl.push(l)}
+  var th=h+(cl.length?cl.length*30+8:0);
+  g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,0,W,th);
+  g.fillStyle='#fff';g.font='bold 26px system-ui,Arial,sans-serif';g.fillText(cap,20,36);
+  var y=36;if(sub){g.font='18px system-ui,Arial,sans-serif';g.fillStyle='#ddd';y+=28;g.fillText(sub,20,y)}
+  if(cl.length){g.font='22px system-ui,Arial,sans-serif';g.fillStyle='#fdd835';y+=34;cl.forEach(function(q){g.fillText(q,20,y);y+=30})}}
+function vxCancel(){VXC=true;vxMsg('Ruším…')}
+async function vexp(){
+  if(VXB)return;
+  var L=LST.filter(function(e){return XS[evKey(e)]&&LVID[e.m.id]}),skip=LST.filter(function(e){return XS[evKey(e)]}).length-L.length;
+  if(!L.length){vxMsg('Zaškrtni akce vlevo v seznamu a měj načtené video z disku (karta UTKÁNÍ → 💾 místní video).',1);return}
+  if(typeof MediaRecorder==='undefined'||!document.createElement('canvas').captureStream){vxMsg('Tento prohlížeč neumí nahrávat video. Použij Chrome nebo Edge.',1);return}
+  var AC=window.AudioContext||window.webkitAudioContext,ctx=null,dst=null;try{ctx=new AC();dst=ctx.createMediaStreamDestination();await ctx.resume()}catch(x){ctx=null}
+  VXB=true;VXC=false;var W=1280,H=720,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),vids={},rec=null,chunks=[],mime='';
+  var cand=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(var ci=0;ci<cand.length&&!mime;ci++){try{if(MediaRecorder.isTypeSupported(cand[ci]))mime=cand[ci]}catch(x){}}
+  var bt=$('vxb');if(bt)bt.disabled=true;var cb=$('vxc');if(cb)cb.hidden=false;
+  try{
+    var vs=cv.captureStream(30),tr=vs.getVideoTracks().concat(dst?dst.stream.getAudioTracks():[]),st0=new MediaStream(tr);
+    rec=mime?new MediaRecorder(st0,{mimeType:mime,videoBitsPerSecond:6000000}):new MediaRecorder(st0);
+    rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};rec.start(500);
+    for(var k=0;k<L.length&&!VXC;k++){
+      var e=L[k],m=e.m,li=LST.indexOf(e),cap=(li+1)+'/'+LST.length+' · '+SK[e.k]+' · #'+e.p+' '+pname(e)+' · '+elab(e)+' · Set '+e.s+' · stav '+e.sc,sub=m.home+' – '+m.away+' ('+fd(m.date)+')';
+      vxMsg('Nahrávám akci '+(k+1)+' z '+L.length+'… nech tuto kartu otevřenou a viditelnou.');
+      var v=vids[m.id];
+      if(!v){v=vids[m.id]=document.createElement('video');v.muted=false;v.playsInline=true;v.preload='auto';v.src=LVID[m.id].url;await vxOnce(v,'loadedmetadata',15000);if(ctx){try{ctx.createMediaElementSource(v).connect(dst)}catch(x){}}}
+      var t=Math.round(e.vt+(+m.off||0)),a0=Math.max(0,t-pre),a1=t+post;
+      v.currentTime=a0;await vxOnce(v,'seeked',6000);
+      var tc=Date.now();while(Date.now()-tc<1200&&!VXC){vxFrame(g,W,H,e,v,cap,sub);await new Promise(function(r){requestAnimationFrame(r)})}
+      try{await v.play()}catch(x){}
+      var tw=Date.now();
+      await new Promise(function(res){(function f(){if(VXC||v.ended||v.currentTime>=a1||Date.now()-tw>(a1-a0)*1000+7000){res();return}vxFrame(g,W,H,e,v,cap,sub);requestAnimationFrame(f)})()});
+      v.pause();
+    }
+    var stopped=new Promise(function(r){rec.onstop=r});rec.stop();await stopped;
+    if(VXC){vxMsg('Export zrušen.')}
+    else{var ext=/mp4/.test(rec.mimeType||mime)?'mp4':'webm',blob=new Blob(chunks,{type:(rec.mimeType||mime||'video/webm').split(';')[0]});
+      if(VXU)try{URL.revokeObjectURL(VXU)}catch(x){}VXU=URL.createObjectURL(blob);var fn='akce-export-'+new Date().toISOString().slice(0,10)+'.'+ext;
+      var o=$('vxr');if(o)o.innerHTML='<video src="'+VXU+'" controls style="width:100%;max-width:640px;background:#000;border-radius:8px;margin-top:6px"></video><div class="row" style="margin-top:6px"><a class="btn pri" style="text-decoration:none" href="'+VXU+'" download="'+fn+'">⬇ STÁHNOUT '+fn+'</a></div>';
+      vxMsg('Hotovo – '+L.length+' akcí, '+(blob.size/1048576).toFixed(1)+' MB.'+(skip?' ('+skip+' vybraných akcí bez videa z disku vynecháno)':''));
+      try{var aa=document.createElement('a');aa.href=VXU;aa.download=fn;document.body.appendChild(aa);aa.click();document.body.removeChild(aa)}catch(x){}}
+  }catch(err){vxMsg('Export se nepovedl: '+(err&&err.message||err),1);try{if(rec&&rec.state!=='inactive')rec.stop()}catch(x){}}
+  finally{VXB=false;Object.keys(vids).forEach(function(k){try{vids[k].pause();vids[k].removeAttribute('src')}catch(x){}});try{if(ctx)ctx.close()}catch(x){}var b2=$('vxb');if(b2)b2.disabled=false;var c2=$('vxc');if(c2)c2.hidden=true}
+}
 function xcopy(){var t=$('xta'),ok=false;if(t&&t.select)t.select();try{ok=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(XTXT);ok=true}}catch(e){}$('xm').textContent=ok?'Zkopírováno':'Označeno – zkopíruj ručně'}
 function xdl(){try{var b=new Blob([XTXT],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='export-akci.txt';document.body.appendChild(a);a.click();a.remove();$('xm').textContent='Staženo (pokud prohlížeč stahování nepovolil, použij Kopírovat)'}catch(e){$('xm').textContent='Stažení se nepovedlo – použij Kopírovat'}}
 function kkeys(){var o=$('xo');if(o)o.innerHTML='<div class="card" style="margin:8px 0;font-size:13px"><b>Klávesové zkratky</b><br>Mezerník – start / stop · Enter – další akce · Backspace – předchozí akce · Esc – opustit celou obrazovku<br>↑ 1 s vpřed · ↓ 1 s zpět · ← snímek zpět · → snímek vpřed (snímek = 1/'+FPS+' s)<br>Zoom: Num + přiblížit · Num − oddálit · Num 0 původní velikost · Num 4 / 6 / 8 / 2 posun přiblíženého obrazu · 🔍 vybrat výřez myší (Esc zruší výběr) · přiblížený obraz jde přesně posouvat tažením myší<br>Kolečko myši nad videem: k sobě = snímek vpřed, od sebe = snímek zpět · klik do videa = start / stop<br><span class="mut">Zkratky nefungují, když píšeš komentář.</span> <button class="btn" onclick="$(\'xo\').innerHTML=\'\'">ZAVŘÍT</button></div>'}
