@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 49</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 50</footer>
   </main>
 
   <script>
@@ -825,7 +825,8 @@ function vAn(){
   h+='</div>';
 
   LST=(DR?pick(ms,DR.o===undefined?own:DR.o).filter(dmatch(DR)):(mtab==='qs'?(QR&&QR.ev?QR.ev.slice():[]):mtab==='rot'||mtab==='sc'?FR:FR.filter(function(e){return(!fsk||e.k===fsk)&&fcf(e)}))).sort(srt);
-  if(DR||mtab==='dir'||mtab==='rot'||mtab==='sc'||(mtab==='qs'&&QR&&QR.ev))h+=vidSec(DR||(mtab==='qs'&&QR&&QR.ev?{x:1,l:'Hledání: '+QT}:null));
+  var one=null;if(SELE&&!DR&&(mtab==='dir'||mtab==='rot'||mtab==='sc')){LST.forEach(function(x){if(!one&&x.m===SELE.m&&x.n===SELE.n)one=x});if(one)LST=[one]}
+  if(DR||mtab==='dir'||mtab==='rot'||mtab==='sc'||(mtab==='qs'&&QR&&QR.ev))h+=vidSec(DR||(one?{x:1,l:'1 akce vybraná klepnutím na šipku v mapě'}:null)||(mtab==='qs'&&QR&&QR.ev?{x:1,l:'Hledání: '+QT}:null));
   $('v').innerHTML=h;
 }
 
@@ -1207,7 +1208,7 @@ function kstrip(){
 function vidSec(dr){
   YT.built=false;YT.id='';YT.all=false;YI=-1;AK='';
   var css='<style>.vs-g{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:start}.vs-r{display:flex;flex-direction:column;gap:3px;align-items:stretch}.ib{width:30px;height:24px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:700 11px/1 system-ui;cursor:pointer}.ib[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1a1400}.vs-r small{font-size:9px;text-align:center;color:var(--mut);line-height:1.1}.ev input.xc{width:18px;height:18px;margin:0}.evc{flex:1;min-width:0}.evn{min-width:24px;text-align:right;font:700 12px system-ui;color:var(--mut)}.ra{display:flex;gap:4px;margin-left:auto}.ra+.ytl{margin-left:0}.ra .ib{width:30px;height:28px;font-size:14px}.rtx{display:none;font-style:normal;font-size:12px;margin-top:2px;color:var(--ink);white-space:pre-wrap}.kpan[hidden]{display:none}.ypb{gap:5px;padding:6px 8px}.ypb .btn{padding:5px 8px;font-size:12px}.ypb .btn[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1a1400}.ypb .ksp{flex:1}.kprow{flex-basis:100%;display:flex;gap:8px;align-items:center}.kprow input{flex:1;accent-color:var(--yel)}.kspd{display:inline-flex;gap:4px;align-items:center}#ypc{right:auto;max-width:78%;border-radius:0 0 10px 0;font-size:13px;padding:6px 10px}#ypc .cm{font-weight:500;margin-top:3px;white-space:pre-wrap}#ypw:fullscreen .ypb .btn{font-size:14px;padding:8px 12px}</style>';
-  return'<div class="card" id="vsec">'+css+'<h2>AKCE A VIDEO ('+LST.length+' akcí)</h2>'+(dr?'<div class="row" style="margin:0 0 10px"><span><b>Výběr z tabulky:</b> '+esc(dlab(dr))+'</span><button class="btn" onclick="DR=null;QR=null;go2()">✕ ZRUŠIT VÝBĚR</button></div>':'')+
+  return'<div class="card" id="vsec">'+css+'<h2>AKCE A VIDEO ('+LST.length+' akcí)</h2>'+(dr?'<div class="row" style="margin:0 0 10px"><span><b>Výběr z tabulky:</b> '+esc(dlab(dr))+'</span><button class="btn" onclick="DR=null;QR=null;SELE=null;go2()">↩ ZOBRAZIT VŠECHNY AKCE</button></div>':'')+
    '<div class="vs-g"><div id="vf"><div class="vid" style="display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff">Klikni na akci v seznamu a spustí se video z YouTube.</div></div><div class="vs-r">'+kstrip()+'</div></div>'+
    '<div id="xo"></div><div class="evl" id="evl">'+
    LST.slice(0,shown).map(function(e,i){var a=annOf(evKey(e));return'<div class="ev" id="ev'+i+'" onclick="playEv('+i+')"><input type="checkbox" class="xc" title="Vybrat pro export"'+(XS[evKey(e)]?' checked':'')+' onclick="event.stopPropagation()" onchange="xs('+i+',this.checked);this.blur()"><span class="evn">'+(i+1)+'</span><div class="ic '+ecl(e.e)+'">'+esc(e.e)+'</div><div class="evc"><b>'+SK[e.k]+'</b> · #'+e.p+' '+esc(pname(e))+' · '+elab(e)+'<small>'+(LST.some(function(x){return x.m!==e.m})?esc(e.m.home+' – '+e.m.away)+' · ':'')+'Set '+e.s+' · stav '+esc(e.sc.replace(/^(\d):/,'0$1:').replace(/:(\d)$/,':0$1'))+' · video '+mmss(e.vt+(+e.m.off||0))+'</small><i class="rtx" id="rt'+i+'"'+(a&&a.c?' style="display:block"':'')+'>'+(a&&a.c?'💬 '+esc(a.c):'')+'</i></div><div class="ra"><button class="ib" id="rc'+i+'" aria-pressed="'+!!(a&&a.c)+'" title="Komentář k akci" onclick="event.stopPropagation();rowAct('+i+',\'c\')">💬</button><button class="ib" id="rd'+i+'" aria-pressed="'+!!(a&&a.d&&a.d.length)+'" title="Kreslit do videa" onclick="event.stopPropagation();rowAct('+i+',\'d\')">✎</button></div>'+ytl(e)+'</div>'}).join('')+
