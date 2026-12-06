@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 51</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 52</footer>
   </main>
 
   <script>
@@ -275,7 +275,7 @@ function imp(files){
   var out=[],n=files.length,done=0,ids=[],V1=nv($('iv1').value),V2=nv($('iv2').value);if(!n)return;
   [].forEach.call(files,function(f){var r=new FileReader();
     r.onload=function(){var t;try{t=new TextDecoder('windows-1250').decode(r.result)}catch(x){t=new TextDecoder().decode(r.result)}
-      try{var m=parse(t,f.name),o=S.m.filter(x=>x.fn===f.name||(x.home===m.home&&x.away===m.away&&x.date===m.date))[0],w='Načteno';
+      try{var m=parse(t,f.name),o=S.m.filter(x=>x.fn===f.name||(x.home===m.home&&x.away===m.away&&x.date===m.date&&(x.time||'')===(m.time||'')&&x.ev.length===m.ev.length&&String(x.sw)===String(m.sw)))[0],w='Načteno';
         if(o){['v1','v2','off','note','mine','date','comp','grp','time'].forEach(k=>{if(o[k]!==undefined&&o[k]!=='')m[k]=o[k]});m.id=o.id;S.m[S.m.indexOf(o)]=m;w='Aktualizováno'}else{autoMine(m);S.m.push(m)}
         if(V1)m.v1=V1;if(V2)m.v2=V2;for(var k in KV)if((m.fn||'').indexOf(k)>=0&&!m.v1)m.v1=KV[k];
         ids.push(m.id);out.push(['ok',w+': '+m.home+' – '+m.away+' '+m.sw[0]+':'+m.sw[1]+' ('+m.ev.length+' akcí)'])}catch(x){out.push(['er',f.name+': '+x.message])}
