@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 56</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 57</footer>
   </main>
 
   <script>
@@ -846,7 +846,7 @@ function vAn(){
   if(MZF&&mtab==='dir'&&!DR)LST=LST.filter(function(e){return e.k===MZF.kind&&String(MZF.role==='e'?e.x:e.z)===String(MZF.z)});
   if(STF){LST=starAll(ms).sort(srt)}
   var one=null;if(SELE&&!DR&&!STF&&(mtab==='dir'||mtab==='rot'||mtab==='sc')){LST.forEach(function(x){if(!one&&x.m===SELE.m&&x.n===SELE.n)one=x});if(one)LST=[one]}
-  if(STF||DR||mtab==='dir'||mtab==='rot'||mtab==='sc'||(mtab==='qs'&&QR&&QR.ev))h+=vidSec((STF?{x:1,l:'★ označené akce ve vybraných utkáních'}:null)||(MZF&&mtab==='dir'&&!DR?{x:1,l:SK[MZF.kind]+' – '+(MZF.role==='e'?'dopad do zóny ':'začátek ze zóny ')+MZF.z}:null)||DR||(one?{x:1,l:'1 akce vybraná klepnutím na šipku v mapě'}:null)||(mtab==='qs'&&QR&&QR.ev?{x:1,l:QR.form?'Hledání podle formuláře: '+QR.desc:'Hledání: '+QT}:null));
+  if(STF||DR||mtab==='dir'||mtab==='rot'||mtab==='sc'||(mtab==='qs'&&QR&&QR.ev))h+=vidSec((STF?{x:1,l:'★ označené akce ve vybraných utkáních'}:null)||(MZF&&mtab==='dir'&&!DR?{x:1,l:SK[MZF.kind]+' – '+(MZF.role==='e'?'dopad do zóny ':'začátek ze zóny ')+MZF.z}:null)||DR||(one?{x:1,l:'1 akce vybraná klepnutím na šipku v mapě'}:null)||(mtab==='qs'&&QR&&QR.ev?{x:1,l:QR.form?'Hledání podle formuláře: '+QR.desc:QR.chain?'Řetězec akcí':'Hledání: '+QT}:null));
   $('v').innerHTML=h;
 }
 
@@ -899,9 +899,9 @@ function qdesc(P,ms){var m0=ms[0],sd=m0?side(m0):0,nmx=P.pl!==null&&m0&&m0.pl&&m
   var b=[];if(P.az.length)b.push('ze zóny <b>'+P.az.join(', ')+'</b>');if(P.codes.length||P.pre.length)b.push('kód <b>'+P.codes.concat(P.pre.map(function(c){return c+'*'})).join(', ')+'</b>');
   if(P.prev)b.push('po '+({R:'příjmu',D:'obraně',E:'nahrávce',F:'freeballu'})[P.prev.sk]+(P.prev.ev.length?' <b>'+P.prev.ev.map(function(c){return c==='#'?'++':c}).join(' / ')+'</b>':''));
   if(P.fs)b.push('set <b>'+P.fs+'</b>');
-  a.push('útok soupeře'+(b.length?' '+b.join(' · '):''));return a.join(' · ')}
-function qsearch(q,ms){
-  var P=qparse(q);if(P.err)return{err:P.err,P:P};
+  a.push('útok soupeře'+(b.length?' '+b.join(' · '):''));if(P.rsk)a.push('naše reakce: <b>'+P.rsk.map(function(k){return SK[k]}).join(' / ')+'</b>');return a.join(' · ')}
+function qsearch(q,ms){var P=qparse(q);if(P.err)return{err:P.err,P:P};return qsearchP(P,ms,q)}
+function qsearchP(P,ms,q){
   var out=[],seen={},na=0,miss=[],cnt={};
   ms.forEach(function(m){
     if(!m.lt||!m.lt.length){miss.push(m.home+' – '+m.away);return}
@@ -919,7 +919,7 @@ function qsearch(q,ms){
       if(P.pl!==null){var li=ev[i][15+sd];if(li===undefined||li<0||!m.lt[li])continue;var lu=m.lt[li].split(',').map(Number),pos=lu.indexOf(P.pl)+1;
         if(!pos||(P.pz.length&&P.pz.indexOf(pos)<0))continue}
       na++;add(mk(i));
-      if(P.pl!==null)for(j=i+1;j<=re[i];j++){if(ev[j][0]===sd&&ev[j][1]===P.pl){add(mk(j));var kk=ev[j][2]+ev[j][4];cnt[kk]=(cnt[kk]||0)+1;cnt[ev[j][2]]=(cnt[ev[j][2]]||0)+1}}
+      if(P.pl!==null||P.rsk)for(j=i+1;j<=re[i];j++){if(ev[j][0]===sd&&(P.pl===null||ev[j][1]===P.pl)&&(!P.rsk||P.rsk.indexOf(ev[j][2])>=0)){add(mk(j));var kk=ev[j][2]+ev[j][4];cnt[kk]=(cnt[kk]||0)+1;cnt[ev[j][2]]=(cnt[ev[j][2]]||0)+1}}
     }
   });
   return{P:P,ev:out,na:na,miss:miss,cnt:cnt,q:q}}
@@ -972,6 +972,31 @@ function qfHtml(ms){
    '<div class="row" style="margin:8px 0;align-items:center"><label style="font-size:12px;font-weight:700;margin:0">Číslo hráčky</label><input id="qfp" type="number" min="0" max="99" value="'+esc(QF.pl)+'" style="width:80px" placeholder="vše"><label style="display:flex;align-items:center;gap:6px;font-size:13px;margin:0"><input type="checkbox" '+(QF.star?'checked ':'')+'onchange="qfT(\'star\')" style="width:auto;margin:0"> jen ★ označené</label></div>'+
    '<div class="row"><button class="btn pri" onclick="qfRun()">HLEDAT PODLE FORMULÁŘE</button><button class="btn" onclick="qfClear()">VYMAZAT FORMULÁŘ</button></div>'+
    '<p class="mut" style="font-size:12px;margin:6px 0 0">Nic nevybráno = bez omezení. Více voleb v jedné řádce znamená „nebo“, různé řádky se spojují „a“ (např. Příjem + hodnocení # + Set 1). Zóny 7, 8, 9 u útoku = zadní řada.</p></details>';return h}
+/* ---------- Řetězec: příjem/obrana soupeře → jeho útok → moje reakce (blok, obrana …) ---------- */
+var QC={sk:'R',ev:[],az:[],codes:[],pl:'',pz:[],rsk:[],fs:0};
+function qcSave(){var p=$('qcp');if(p)QC.pl=p.value;var q=$('qt');if(q)QT=q.value}
+function qcT(g,v){qcSave();if(g==='sk')QC.sk=(QC.sk===v?'':v);else if(g==='fs')QC.fs=(QC.fs===v?0:v);else{var a=QC[g],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1)}go2()}
+function qcClear(){QC={sk:'R',ev:[],az:[],codes:[],pl:'',pz:[],rsk:[],fs:0};QR=null;go2()}
+function qcRun(){qcSave();var ms=S.m.filter(function(m){return sel[m.id]}),az=[];QC.az.forEach(function(z){var y=({7:5,8:6,9:1})[z]||z;if(az.indexOf(y)<0)az.push(y)});
+  var P={pl:QC.pl!==''?+QC.pl:null,pz:QC.pz.slice(),az:az,codes:QC.codes.slice(),pre:[],prev:QC.sk?{sk:QC.sk,ev:QC.ev.slice()}:null,fs:QC.fs,err:'',rsk:QC.rsk.length?QC.rsk.slice():null};
+  if(P.pl===null&&P.pz.length)P.err='Zadej číslo hráčky, ke které patří postavení (nebo postavení zruš).';
+  QR=P.err?{err:P.err,P:P}:qsearchP(P,ms,'');QR.ms=ms;QR.chain=1;DR=null;mtab='qs';shown=60;SELE=null;STF=false;MZF=null;go2();
+  setTimeout(function(){var e=$('vsec')||$('qres');if(e&&e.scrollIntoView)e.scrollIntoView()},60)}
+function qcHtml(ms){
+  var ch=function(on,l,fn,t){return'<button class="chip" style="font-size:12px;min-width:34px'+(on?';background:var(--yel);border-color:var(--yel);color:#1a1400;font-weight:700':'')+'"'+(t?' title="'+t+'"':'')+' onclick="'+fn+'">'+l+'</button>'},
+    rw=function(l,c){return'<div style="margin:8px 0"><b style="font-size:12px">'+l+'</b><div class="row" style="margin-top:4px;gap:5px">'+c+'</div></div>'},
+    codes={},mx=1;ms.forEach(function(m){(m.ev||[]).forEach(function(a){if(a[2]==='A'&&a[12])codes[String(a[12]).toUpperCase()]=1;if(+a[5]>mx)mx=+a[5]})});
+  var ck=Object.keys(codes).sort();
+  return'<details'+(QCO?' open':'')+' ontoggle="QCO=this.open" style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:14px">⛓ Řetězec akcí: co předcházelo útoku soupeře a jak jsme zareagovali</summary>'+
+   '<p class="mut" style="font-size:12px;margin:6px 0 0">Příklad: blokařka č. 12 v postavení 3 (blok) po nahrávce soupeře na zónu 4, která následovala po perfektním příjmu soupeře. Najde útoky soupeře a naše akce v téže výměně.</p>'+
+   rw('1) Před útokem soupeř zahrál',[['R','Příjem'],['D','Obrana'],['F','Freeball'],['E','Nahrávka']].map(function(x){return ch(QC.sk===x[0],x[1],"qcT('sk','"+x[0]+"')")}).join('')+'<span style="width:10px"></span>'+[['#','# perfektní'],['+','+ pozitivní'],['!','! střední'],['-','− negativní']].map(function(x){return ch(QC.ev.indexOf(x[0])>=0,x[1],"qcT('ev','"+x[0]+"')")}).join(''))+
+   rw('2) Soupeřův útok ze zóny (kam šla nahrávka)',[1,2,3,4,5,6,7,8,9].map(function(z){return ch(QC.az.indexOf(z)>=0,z,"qcT('az',"+z+")",z>6?'Zadní řada: 7 = zóna 5, 8 = zóna 6 (pipe), 9 = zóna 1':'')}).join(''))+
+   (ck.length?rw('   Typ útoku (kód)',ck.map(function(c){return ch(QC.codes.indexOf(c)>=0,esc(c),"qcT('codes','"+c+"')")}).join('')):'')+
+   '<div style="margin:8px 0"><b style="font-size:12px">3) Naše hráčka a její reakce</b><div class="row" style="margin-top:4px;gap:5px;align-items:center"><label style="font-size:12px;margin:0">Číslo</label><input id="qcp" type="number" min="0" max="99" value="'+esc(QC.pl)+'" style="width:70px" placeholder="vše"><span style="font-size:12px">v postavení</span>'+[1,2,3,4,5,6].map(function(z){return ch(QC.pz.indexOf(z)>=0,z,"qcT('pz',"+z+")")}).join('')+'</div></div>'+
+   rw('   Co dělá (po útoku soupeře)',[['B','Blok'],['D','Obrana'],['E','Nahrávka'],['A','Útok'],['F','Freeball']].map(function(x){return ch(QC.rsk.indexOf(x[0])>=0,x[1],"qcT('rsk','"+x[0]+"')")}).join(''))+
+   rw('Set',[1,2,3,4,5].map(function(n){return ch(QC.fs===n,'Set '+n,"qcT('fs',"+n+")")}).join(''))+
+   '<div class="row"><button class="btn pri" onclick="qcRun()">HLEDAT ŘETĚZEC</button><button class="btn" onclick="qcClear()">VYMAZAT</button></div></details>'}
+var QCO=true;
 function qcard(ms){
   var r='';
   if(QR){
@@ -981,10 +1006,10 @@ function qcard(ms){
       r='<div id="qres" style="margin-top:10px"><div style="font-size:13px">Rozumím: '+qdesc(QR.P,ms)+'</div><div style="margin-top:6px;font-size:14px">Nalezeno útoků soupeře: <b>'+QR.na+'</b>'+(QR.P.pl!==null?' · akce hráčky: '+(br||'<b>0</b>'):'')+'</div>'+
         (QR.miss.length?'<p class="er" style="font-size:12px;margin:6px 0 0">U utkání '+esc(QR.miss.join(', '))+' chybí postavení hráček na hřišti. Nahraj jeho .dvw znovu v kartě UTKÁNÍ.</p>':'')+
         (QR.na===0&&!QR.miss.length?'<p class="mut" style="font-size:12px;margin:6px 0 0">Nic nenalezeno. Zkus méně podmínek (třeba jen číslo hráčky a zónu).</p>':'')+'</div>'}}
-  return'<div class="row" style="align-items:stretch"><input id="qt" value="'+esc(QT)+'" placeholder="např. blokař 12 zóna 4,3,2 útok soupeře zóna 4 typ V5 X5 po příjmu ++" style="flex:1;min-width:220px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();qrun(this.value)}"><button class="btn pri" onclick="qrun()">HLEDAT</button><button class="btn" title="Uložit větu do seznamu uložených" onclick="qsave()">'+(QE?'💾 ULOŽIT ZMĚNU':'💾 ULOŽIT')+'</button>'+(QE?'<button class="btn" onclick="qcancel()">ZRUŠIT ÚPRAVU</button>':'')+(QR?'<button class="btn" onclick="qclear()">✕ ZRUŠIT</button>':'')+'</div>'+
+  return qfHtml(ms)+qcHtml(ms)+r+'<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-weight:700;font-size:14px">✍ Hledání větou</div><div class="row" style="align-items:stretch;margin-top:6px"><input id="qt" value="'+esc(QT)+'" placeholder="např. blokař 12 zóna 4,3,2 útok soupeře zóna 4 typ V5 X5 po příjmu ++" style="flex:1;min-width:220px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();qrun(this.value)}"><button class="btn pri" onclick="qrun()">HLEDAT</button><button class="btn" title="Uložit větu do seznamu uložených" onclick="qsave()">'+(QE?'💾 ULOŽIT ZMĚNU':'💾 ULOŽIT')+'</button>'+(QE?'<button class="btn" onclick="qcancel()">ZRUŠIT ÚPRAVU</button>':'')+(QR?'<button class="btn" onclick="qclear()">✕ ZRUŠIT</button>':'')+'</div>'+
     '<div class="row" style="margin-top:8px">'+QEX.map(function(t,i){return'<button class="chip" style="font-size:12px" onclick="qex('+i+')">'+esc(t)+'</button>'}).join('')+'</div>'+
     ((S.qs||[]).length?'<div style="margin-top:10px"><b style="font-size:12px">MOJE ULOŽENÉ VĚTY</b>'+S.qs.map(function(o){return'<div class="row" style="margin:4px 0;flex-wrap:nowrap;gap:6px"><button class="chip" style="flex:1;text-align:left;font-size:12px;white-space:normal'+(QE===o.id?';border-color:var(--yel)':'')+'" onclick="qload(\''+o.id+'\')">'+esc(o.t)+'</button><button class="btn" title="Upravit" style="padding:6px 10px" onclick="qedit(\''+o.id+'\')">✎</button><button class="btn dg" title="Smazat" style="padding:6px 10px" onclick="qdel(\''+o.id+'\')">✕</button></div>'}).join('')+'</div>':'')+
-    '<p class="mut" style="font-size:12px;margin:8px 0 0">Zóna hráčky = její postavení na hřišti (1–6) při útoku soupeře. Útok: zóna, kód z DataVolley (V5, X1 …), „po příjmu/obraně/nahrávce“ s hodnocením (++ perfektní, + pozitivní, ! , - , / , =). Hledá se ve vybraných utkáních. Slova nemusí být přesná: stačí „hráč 12 zóna 4 útok soupeře“, „zóna 4 po příjmu +“, „typ V“ (všechny kódy V), „perfektní/pozitivní/chyba“. Větu si můžeš uložit (💾), upravit (✎) nebo smazat (✕).</p>'+r+qfHtml(ms)}
+    '<p class="mut" style="font-size:12px;margin:8px 0 0">Zóna hráčky = její postavení na hřišti (1–6) při útoku soupeře. Útok: zóna, kód z DataVolley (V5, X1 …), „po příjmu/obraně/nahrávce“ s hodnocením (++ perfektní, + pozitivní, ! , - , / , =). Hledá se ve vybraných utkáních. Slova nemusí být přesná: stačí „hráč 12 zóna 4 útok soupeře“, „zóna 4 po příjmu +“, „typ V“ (všechny kódy V), „perfektní/pozitivní/chyba“. Větu si můžeš uložit (💾), upravit (✎) nebo smazat (✕).</p>'}
 
 /* ---------- Přehrávač akcí: ovládání přes YouTube postMessage, kreslení, komentáře, export, klávesové zkratky ---------- */
 /* Zkratky: Mezerník start/stop · Enter další akce · Backspace předchozí · Esc celá obrazovka pryč · ↑ 1 s vpřed · ↓ 1 s zpět · ← snímek zpět · → snímek vpřed · Num +/−/0 zoom · Num 4/6/8/2 posun */
