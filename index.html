@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 57</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 58</footer>
   </main>
 
   <script>
@@ -1431,6 +1431,7 @@ function spark(vals,labs,k){
   var X=i=>n===1?100:20+i*160/(n-1),Y=x=>22+(mx-x)/(mx-mn)*34,pt=[],o='';
   vals.forEach((x,i)=>{if(x!=null){pt.push(X(i)+','+Y(x));o+='<circle cx="'+X(i)+'" cy="'+Y(x)+'" r="3.5" fill="#f2c200" stroke="#8a6600" stroke-width="1.5"/><text x="'+X(i)+'" y="'+(Y(x)-6)+'" font-size="9" text-anchor="middle" fill="currentColor">'+fm(x,k)+'</text>'}o+='<text x="'+X(i)+'" y="76" font-size="8" text-anchor="middle" fill="#8a97ab">'+labs[i]+'</text>'});
   return'<svg viewBox="0 0 200 82" style="width:100%;color:var(--ink)"><polyline points="'+pt.join(' ')+'" fill="none" style="stroke:var(--blue)" stroke-width="2"/>'+o+'</svg>'}
+var pev='';
 function fbs(k,v){S.fb[k]=v;sv()}
 function drawP(){var y=window.scrollY;vPl();window.scrollTo(0,y)}
 
@@ -1452,8 +1453,9 @@ function vPl(){
   var labs=sc.map(x=>fd(x.m.date).replace(/\. 20\d\d$/,'.')),ca=cnt(sa);
   h+='<div class="card"><h2>VÝVOJ V UTKÁNÍCH ('+(psc?'posledních '+sc.length:'celá sezóna')+')</h2><div class="tiles">'+MT.map(t=>{var vals=sc.map(x=>t[1](x.cn)),v=vals.filter(x=>x!=null),big=(t[2]==='n'||t[2]==='s')?(v.length?v.reduce((a,b)=>a+b,0)/v.length:null):t[1](ca);
     return'<div class="tile"><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">'+t[0]+'</div><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">'+fm(big,t[2])+'</b><span class="mut" style="font-size:12px">poslední: '+fm(vals[vals.length-1],t[2])+'</span></div>'+spark(vals,labs,t[2])+'</div>'}).join('')+'</div></div>';
-  h+='<div class="card"><h2>NÁKRES SMĚRU AKCÍ – '+esc(pn.toUpperCase())+'</h2>'+mapsHtml(sa)+'</div>';
-  LST=(DR?al.filter(dmatch(DR)):sa.filter(fcf)).slice().sort(srt);h+=vidSec(DR);
+  var sf=pev?sa.filter(function(e){return e.e===pev}):sa;
+  h+='<div class="card"><h2>NÁKRES SMĚRU AKCÍ – '+esc(pn.toUpperCase())+'</h2><div class="row" style="margin:0 0 10px">'+[['','Všechny akce']].concat('#+!-/='.split('').map(function(v){return[v,'<svg width="16" height="16" viewBox="-8 -8 16 16" style="vertical-align:middle">'+shp(v,0,0)+'</svg> '+v+' '+EVN[v]]})).map(function(x){return'<button class="chip" aria-pressed="'+(pev===x[0])+'" onclick="pev=\''+x[0]+'\';shown=60;MZF=null;drawP()">'+x[1]+'</button>'}).join('')+'</div>'+mapsHtml(sf)+'</div>';
+  LST=(DR?al.filter(dmatch(DR)):sf.filter(fcf)).slice().sort(srt);h+=vidSec(DR);
   h+='<div class="card"><h2>HODNOCENÍ UTKÁNÍ – '+(psc?'posledních '+sc.length:'celá sezóna')+'</h2>'+sc.slice().reverse().map(x=>{var m=x.m,r=x.cn,kc='c'+m.id,ki='i'+m.id+'|'+pn;
     return'<div style="border-top:1px solid var(--line);padding:12px 0"><b>'+fd(m.date)+' · '+esc(m.home)+' '+m.sw[0]+' : '+m.sw[1]+' '+esc(m.away)+'</b><div class="mut" style="font-size:13px">Body '+pts(r)+' (V-P '+sg(pts(r)-err(r))+') · příjem '+r.rn+' / pozitivní '+pc(r.rp,r.rn)+' · útok '+r.an+' / body '+pc(r.ak,r.an)+' · podání '+r.sn+' / esa '+r.ace+'</div>'+
      '<label>Společné hodnocení utkání (pro všechny hráčky)</label><textarea data-k="'+esc(kc)+'" onchange="fbs(this.dataset.k,this.value)">'+esc(S.fb[kc]||'')+'</textarea>'+
@@ -1561,12 +1563,19 @@ function vBk(){
   $('v').innerHTML='<div class="card"><h2>DRUŽSTVA</h2><p class="mut">Každé družstvo má vlastní utkání, nastavení i zálohu. Přepínač se objeví nahoře u názvu, jakmile máš víc než jedno družstvo.</p>'+tl+'<div class="row" style="margin-top:8px"><input id="tn" placeholder="Název nového družstva" style="flex:1;min-width:160px"><button class="btn pri" onclick="tmAdd($(\'tn\').value)">+ PŘIDAT DRUŽSTVO</button></div></div>'+
   '<div class="card"><h2>NADPIS APLIKACE</h2><input value="'+esc(S.team)+'" onchange="S.team=this.value||\'Gálík příprava\';sv();$(\'ttl\').textContent=S.team.toUpperCase()"></div>'+
   '<div class="card"><h2>MOJE DRUŽSTVO V SOUBORECH DATAVOLLEY</h2><p class="mut">Napiš název tak, jak je v souborech (stačí část, např. Dukla). U nově nahraných utkání se podle toho sama nastaví tvoje strana.</p><input value="'+esc(S.my)+'" placeholder="např. Dukla Liberec" onchange="S.my=this.value.trim();sv()"><div class="row" style="margin-top:8px"><button class="btn pri" onclick="var c=0;S.m.forEach(function(m){if(autoMine(m))c++});sv();$(\'am\').textContent=\'Nastaveno u \'+c+\' z \'+S.m.length+\' utkání\'">POUŽÍT U VŠECH UTKÁNÍ</button><span class="ok" id="am"></span></div></div>'+
-  '<div class="card"><h2>ZÁLOHA DAT</h2><p class="mut">Data jsou jen v tomto prohlížeči. Zkopíruj text a ulož ho do souboru nebo e-mailu. U více utkání může být dlouhý.</p><textarea id="ex" readonly>'+esc(JSON.stringify(S))+'</textarea><div class="row" style="margin-top:8px"><button class="btn pri" onclick="cp()">KOPÍROVAT ZÁLOHU</button><span class="ok" id="cm"></span></div></div>'+
-  '<div class="card"><h2>OBNOVIT ZE ZÁLOHY</h2><textarea id="im" placeholder="Vlož sem zálohu…"></textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="rst()">OBNOVIT (PŘEPÍŠE DATA)</button><span id="im2"></span></div></div>'+
+  '<div class="card"><h2>ZÁLOHA DAT</h2><p class="mut">Data jsou jen v tomto prohlížeči. V záloze je <b>vše</b>: utkání, komentáře, kresby, hvězdičky, uložené věty a sloučená jména hráček. Video z disku v záloze není (po obnovení znovu vyber složku s videi). Doporučuju stáhnout soubor po každém větším zásahu. Záloha „jednoho družstva“ obsahuje jen družstvo, které je právě vybrané.</p><textarea id="ex" readonly>'+esc(JSON.stringify(S))+'</textarea><div class="row" style="margin-top:8px"><button class="btn pri" onclick="bkFile(0)">⬇ STÁHNOUT ZÁLOHU (SOUBOR)</button><button class="btn pri" onclick="bkFile(1)" title="Všechna družstva v jednom souboru">⬇ ZÁLOHA VŠECH DRUŽSTEV</button><button class="btn" onclick="cp()">KOPÍROVAT ZÁLOHU</button><span class="ok" id="cm"></span></div></div>'+
+  '<div class="card"><h2>OBNOVIT ZE ZÁLOHY</h2><div class="row" style="margin-bottom:8px"><input type="file" accept=".json,.txt,application/json" onchange="bkLoad(this.files)"><span class="mut" style="font-size:12px">nebo vlož text zálohy:</span></div><textarea id="im" placeholder="Vlož sem zálohu…"></textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="rst()">OBNOVIT (PŘEPÍŠE DATA)</button><span id="im2"></span></div></div>'+
   '<div class="card"><h2>SMAZAT VŠE</h2><button class="btn dg" onclick="wipe()">'+(armed==='all'?'OPRAVDU SMAZAT VŠECHNA UTKÁNÍ?':'SMAZAT VŠECHNA UTKÁNÍ')+'</button></div>';
 }
 function cp(){var t=$('ex');t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}try{if(navigator.clipboard){navigator.clipboard.writeText(t.value);ok=true}}catch(e){}$('cm').textContent=ok?'Zkopírováno':'Označeno – zkopíruj ručně'}
-function rst(){try{var x=JSON.parse($('im').value);if(!x||!Array.isArray(x.m))throw 0;S=x;sv();$('ttl').textContent=S.team.toUpperCase();$('im2').className='ok';$('im2').textContent='Obnoveno ('+S.m.length+' utkání)'}catch(e){$('im2').className='er';$('im2').textContent='Záloha není platná'}}
+function bkName(){return(S.team||'zaloha').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\-]+/g,'_')+'-'+new Date().toISOString().slice(0,10)}
+function bkSave(txt,fn){var b=new Blob([txt],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000);var c=$('cm');if(c)c.textContent='Soubor '+fn+' stažen'}
+function bkFile(all){sv();if(!all){bkSave(JSON.stringify(S),'zaloha-'+bkName()+'.json');return}
+  var o={gp:1,cur:TM.cur,teams:TM.list.map(function(t){var d=null;try{d=JSON.parse(localStorage.getItem(tmKey(t.id)))}catch(e){}return{id:t.id,name:t.name,data:d}})};bkSave(JSON.stringify(o),'zaloha-vsechna-druzstva-'+new Date().toISOString().slice(0,10)+'.json')}
+function bkLoad(fl){var f=fl&&fl[0];if(!f)return;var r=new FileReader();r.onload=function(){$('im').value=r.result;$('im2').className='ok';$('im2').textContent='Soubor načten – klikni OBNOVIT'};r.readAsText(f)}
+function rst(){try{var x=JSON.parse($('im').value);
+  if(x&&x.gp&&Array.isArray(x.teams)){x.teams.forEach(function(t){if(t&&t.id&&t.data){try{localStorage.setItem(tmKey(t.id),JSON.stringify(t.data))}catch(e){}}});TM.list=x.teams.map(function(t){return{id:t.id,name:t.name}});TM.cur=x.cur&&TM.list.some(function(t){return t.id===x.cur})?x.cur:TM.list[0].id;tmSave();K=tmKey(TM.cur);S={team:'Gálík příprava',my:'',m:[]};ld();cur=null;sel={};$('ttl').textContent=S.team.toUpperCase();draw();return}
+  if(!x||!Array.isArray(x.m))throw 0;S=x;sv();$('ttl').textContent=S.team.toUpperCase();$('im2').className='ok';$('im2').textContent='Obnoveno ('+S.m.length+' utkání)'}catch(e){$('im2').className='er';$('im2').textContent='Záloha není platná'}}
 function wipe(){if(armed!=='all'){armed='all';vBk();return}S.m=[];sv();go('list')}
 
 function tmRen(id){var t=TM.list.filter(function(x){return x.id===id})[0];var n=prompt('Nový název družstva:',t.name);if(n&&n.trim()){t.name=n.trim();tmSave();draw()}}
