@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 52</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 53</footer>
   </main>
 
   <script>
@@ -779,6 +779,8 @@ function scHtml(ms,isOwn){
 }
 
 /* rotace nahrávačky u akce (pozice 1–6, 0 = neznámá) */
+function rotIco(e){var a=e.m.ev&&e.m.ev[e.n];if(!a||!a[14])return'';var r=a[14],li=a[15+e.t],nums=li>=0&&e.m.lt&&e.m.lt[li]?e.m.lt[li].split(','):null,Z=[4,3,2,5,6,1];
+  return'<div class="rti" title="Postavení týmu: nahrávačka v zóně '+r+(nums?' (čísla hráček v zónách)':'')+'" style="display:grid;grid-template-columns:repeat(3,17px);grid-auto-rows:14px;gap:1px;flex:none;padding:1px;border-top:3px solid var(--ink);background:var(--ink);border-radius:3px">'+Z.map(function(z){var set=z===r,n=nums?nums[z-1]:'';return'<div style="background:'+(set?'#F28C1B':'var(--card)')+';color:'+(set?'#1D1D1B':'var(--mut)')+';font:'+(set?800:600)+' 9px/14px system-ui;text-align:center;overflow:hidden">'+(set?'S':(n&&+n?n:''))+'</div>'}).join('')+'</div>'}
 function evRot(e){var a=e.m.ev&&e.m.ev[e.n];return a?a[14]||0:0}
 
 function vAn(){
@@ -951,7 +953,7 @@ function kend(){YT.endT=0;YT.W=null;clearTimeout(hardT);clearTimeout(tmr);
   else if(kloop){yseek(YT.t0);YT.endT=YT.t1;kwall();khard(1500);ytc('playVideo')}
   else ytc('pauseVideo')}
 function khard(slack){clearTimeout(hardT);if(!YT.endT)return;var d=Math.max(0,(YT.endT-YT.cur))/(YT.rate||1)*1000+slack;hardT=setTimeout(function(){if(YT.endT)kend()},d)}
-function seekBy(d){var t=Math.max(0,kcur()+d);YT.endT=0;YT.W=null;clearTimeout(hardT);yseek(t)}
+function seekBy(d){var lx=lvEl(),t;if(lx&&LFPS&&!S.fpsMan&&Math.abs(d)>0&&Math.abs(d)<.2){var n=Math.round(d*FPS)||(d>0?1:-1),k=Math.round(lx.currentTime*LFPS-.5);t=Math.max(0,(k+n+.5)/LFPS)}else if(lx&&Math.abs(d)>0&&Math.abs(d)<.2){var f=FPS,n2=Math.round(d*f)||(d>0?1:-1),k2=Math.round(lx.currentTime*f-.5);t=Math.max(0,(k2+n2+.5)/f)}else t=Math.max(0,kcur()+d);YT.endT=0;YT.W=null;clearTimeout(hardT);yseek(t)}
 function kh(ev){
   var t=ev.target,tn=t&&t.tagName;
   if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT')return;
@@ -991,7 +993,10 @@ function kloopT(){kloop=!kloop;sa('klp','aria-pressed',kloop);if(kloop&&YT.t1&&k
 function kseek(v){if(!YT.t1)return;var t=YT.t0+v/1000*(YT.t1-YT.t0);YT.endT=YT.t1;yseek(t);if(YT.st===1){kwall();khard(1500)}klen()}
 function kprog(){var o=$('kprg');if(o&&!kdrag&&YT.t1>YT.t0)o.value=Math.round(1000*Math.min(1,Math.max(0,(kcur()-YT.t0)/(YT.t1-YT.t0))));klen()}
 var _kt=(typeof setInterval==='function')?setInterval(function(){if(!$('ypw'))return;if(YT.endT&&YT.st===1&&kcur()>=YT.endT)kend();else if(YT.endT&&YT.W&&YT.st!==2&&YT.st!==0&&Date.now()-YT.W.s>((YT.endT-YT.W.t)/(YT.rate||1))*1000+(YT.st===-1?9000:1800))kend();kprog()},150):0;if(_kt&&_kt.unref)_kt.unref();
-function klen(){var o=$('klen');if(!o)return;var tot=Math.max(0,(YT.t1||0)-(YT.t0||0)),el=Math.min(tot,Math.max(0,kcur()-(YT.t0||0)));o.textContent=(Math.round(el*10)/10).toString().replace('.',',')+' / '+(Math.round(tot*10)/10).toString().replace('.',',')+' s'}
+function kswTxt(el,tot){return(Math.round(el*10)/10).toFixed(1).replace('.',',')+' / '+(Math.round(tot*10)/10).toFixed(1).replace('.',',')+' s'}
+function klen(){var tot=Math.max(0,(YT.t1||0)-(YT.t0||0)),el=Math.min(tot,Math.max(0,kcur()-(YT.t0||0))),w=$('yps');if(w&&KSW)w.textContent=kswTxt(el,tot);var o=$('klen');if(!o)return;o.textContent=(Math.round(el*10)/10).toString().replace('.',',')+' / '+(Math.round(tot*10)/10).toString().replace('.',',')+' s'}
+var KSW=false;
+function kswT(){KSW=!KSW;var w=$('yps');if(w)w.style.display=KSW?'block':'none';sa('ksw','aria-pressed',String(KSW));klen()}
 function kplab(){klen();var b=$('kpp');if(b)b.textContent=YT.st===1?'⏸':'▶'}
 function kfsl(){var b=$('kfs');if(b)b.textContent=document.fullscreenElement?'✕ ZPĚT':'⛶'}
 function krate(d,r){YT.rate=r?1:Math.min(2,Math.max(.25,Math.round((YT.rate+d)*100)/100));ytc('setPlaybackRate',[YT.rate]);var o=$('krt');if(o)o.textContent=YT.rate+'×'}
@@ -1019,7 +1024,7 @@ function playE(e,i){
 }
 function kplayer(src,loc){
   ZM={s:1,x:0,y:0};zs=0;
-  return'<div id="ypw"><div class="vid" id="ypv"><div id="ypz" style="position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0">'+(loc?'<video id="ypf" src="'+src+'" playsinline preload="auto" onloadedmetadata="lvMeta()" onplaying="lvEv(1)" onpause="lvEv(2)" onwaiting="lvEv(3)" onended="lvEv(0)" ontimeupdate="lvTick()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000;border:0"></video>':'<iframe id="ypf" referrerpolicy="strict-origin-when-cross-origin" src="'+src+'" allow="autoplay;encrypted-media;picture-in-picture" title="Akce" onload="ytListen()" style="position:absolute;left:0;top:0;width:100%;height:100%;border:0"></iframe>')+'</div><div id="ypc"></div>'+
+  return'<div id="ypw"><div class="vid" id="ypv"><div id="ypz" style="position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0">'+(loc?'<video id="ypf" src="'+src+'" playsinline preload="auto" onloadedmetadata="lvMeta()" onplaying="lvEv(1)" onpause="lvEv(2)" onwaiting="lvEv(3)" onended="lvEv(0)" ontimeupdate="lvTick()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000;border:0"></video>':'<iframe id="ypf" referrerpolicy="strict-origin-when-cross-origin" src="'+src+'" allow="autoplay;encrypted-media;picture-in-picture" title="Akce" onload="ytListen()" style="position:absolute;left:0;top:0;width:100%;height:100%;border:0"></iframe>')+'</div><div id="ypc"></div><div id="yps" style="display:'+(KSW?'block':'none')+';position:absolute;right:10px;bottom:10px;z-index:5;pointer-events:none;background:rgba(0,0,0,.68);color:#fff;font:700 clamp(15px,2.6vw,26px) ui-monospace,Consolas,monospace;padding:2px 10px;border-radius:8px">0,0 / 0,0 s</div>'+
     '<canvas id="ypk" onwheel="zwh(event)" onpointerdown="kpd(event)" onpointermove="kpm(event)" onpointerup="kpu(event)" onpointercancel="kpu(event)" style="pointer-events:none;cursor:default"></canvas><div id="zov" onwheel="zwh(event)" style="display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;cursor:default;touch-action:none" onpointerdown="zpd(event)" onpointermove="zpm(event)" onpointerup="zpu(event)" onpointercancel="zpu(event)"><div id="zbx" style="position:absolute;display:none;border:2px solid #fdd835;background:rgba(253,216,53,.15);box-sizing:border-box;pointer-events:none"></div></div></div>'+
     '<div class="ypb kpan" id="kdd" hidden></div>'+
     '<div class="ypb kpan" id="kcp" hidden><textarea id="kcm" style="flex:1;min-width:200px;min-height:40px;height:46px;resize:vertical" placeholder="Komentář k akci" oninput="kcsave(this.value)" onchange="kcsave(this.value,1)"></textarea></div>'+
@@ -1029,13 +1034,13 @@ function kmain(){
     SEC=function(l,x){return'<span class="ksec"><small class="kl">'+l+'</small>'+x+'</span>'};
   return'<style>.ksec{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px 5px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.05);position:relative}.ksec>.kl{position:absolute;top:-7px;left:8px;background:#26282c;padding:0 4px;font-size:9px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}.ypb{row-gap:12px;gap:5px;padding:6px 8px}.ypb .btn{padding:4px 6px;font-size:11px;min-width:0;line-height:1.1}.ypb .ksec{gap:4px;padding:3px 6px 4px}.kprow{display:flex;align-items:center;gap:6px;flex:0 1 150px;min-width:70px}.ypb .ksec{flex:0 0 auto;min-width:50px;justify-content:center}.kprow input[type=range]{flex:1;min-width:60px;width:100%}.kspd{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.kspd small{font-size:9px;opacity:.8}.ypb.kfs .ksec{flex-wrap:nowrap}.ypb.kc1 .btn{padding:3px 5px;font-size:10.5px}.ypb.kc1 .ksec{gap:3px;padding:2px 4px 3px}.ypb.kc2 .btn{padding:3px 4px;font-size:10px}.ypb.kc3 .btn{padding:2px 3px;font-size:9px}.ypb.kc3 .ksec{gap:2px;padding:1px 3px}.ypb.kc3 .kspd small,.ypb.kc3 .ksec>.kl{display:none}.ypb.kc3 .kprow{min-width:30px;flex-basis:90px}.ypb.kc3 .kprow b{font-size:10px}.ypb.kc2 .ksec{gap:2px;padding:2px 3px}.ypb.kc2 .kspd small{display:none}.ypb.kc2 .kprow{min-width:36px}</style>'+
   '<div class="kprow"><input type="range" id="kprg" min="0" max="1000" value="0" title="Posuvník klipu – táhni pro posun" onpointerdown="kdrag=1" oninput="kseek(this.value)" onchange="kdrag=0;this.blur()" onpointerup="kdrag=0"><b id="klen" title="Uplynulo / délka klipu">0 / '+(pre+post)+' s</b></div>'+
-  SEC('Přehrávání',B('kpp','Přehrát / pozastavit (Mezerník)','ktoggle()','▶')+B('','Stop – zpět na začátek akce','kstop()','■')+B('','Předchozí akce (Backspace)','nextEv(-1)','⏮')+B('','Další akce (Enter)','nextEv(1)','⏭')+B('kfp','Krokování po snímcích (← →, kolečko myši): klikni pro přepnutí 30 / 60 snímků za sekundu podle videa','kfps()',kfpt()))+
+  SEC('Přehrávání',B('kpp','Přehrát / pozastavit (Mezerník)','ktoggle()','▶')+B('','Stop – zpět na začátek akce','kstop()','■')+B('','Předchozí akce (Backspace)','nextEv(-1)','⏮')+B('','Další akce (Enter)','nextEv(1)','⏭')+B('kfp','Krokování po snímcích (← →, kolečko myši). U videa z disku se počet snímků/s pozná sám (auto); klik přepíná auto → 30 → 60 → auto','kfps()',kfpt()))+
   SEC('Režim a časovač klipu',B('kpa','Přehrát všechny akce v řadě (klik znovu = zastavit)','kall()','▶▶',!!YT.all)+B('klp','Smyčka: zapnuto = klip se opakuje, vypnuto = po konci klipu se zastaví','kloopT()','🔁',kloop)+B('kwh','Přehrávat celou akci (od podání po konec výměny) místo klipu daného časy začátek / délka','kwholeT()','▭ CELÁ AKCE',kwhole)+
     '<span class="kspd"><small>začátek</small>'+B('','Začátek dřív (−) – klip začne dřív před akcí','adj(\'st\',-1)','−')+'<b id="kst" title="Začátek klipu vůči akci (minus = před akcí)">'+kst()+'</b>'+B('','Začátek později (+)','adj(\'st\',1)','+')+'</span><span class="kspd"><small>délka</small>'+B('','Kratší klip','adj(\'len\',-1)','−')+'<b id="kln" title="Délka klipu">'+(pre+post)+' s</b>'+B('','Delší klip','adj(\'len\',1)','+')+'</span>')+
   SEC('Rozbor',B('ktr','Míč ve 3 bodech: klikni začátek, nejvyšší bod a konec nahrávky – nakreslí se oblouk','ktrk()','⌖ MÍČ 3 B.')+B('kcmp','Porovnání: ukáže kresby zaškrtnutých akcí (nebo všech v seznamu) najednou přes sebe, každá jinou barvou s číslem akce','kcmpT()','⧉ POROVNAT',kcmp)+'<small id="kcmi" class="mut"></small>'+B('kbt','Kreslit – rozbalí nástroje','kpanel(\'d\')','✎ KRESLIT ▾',false)+B('kbc','Komentář k akci','kpanel(\'c\')','💬 KOMENTÁŘ',false))+
   SEC('Obraz',  '<span class="kspd"><small>rychlost</small>'+B('','Pomaleji','krate(-.25)','−')+'<b id="krt" title="Klik = normální rychlost" onclick="krate(0,1)">'+YT.rate+'×</b>'+B('','Rychleji','krate(.25)','+')+'</span>'+
     '<span class="kspd"><small>zoom</small>'+B('kzb','Lupa – táhnutím vyber čtvercový výřez obrazu (Esc = zrušit)','zsel()','🔍',false)+B('','Oddálit (Num −)','zby(1/1.5)','−')+'<b id="kzr" title="Klik = původní velikost (Num 0)" onclick="zreset()">1×</b>'+B('','Přiblížit (Num +)','zby(1.5)','+')+'</span>')+
-  SEC('Okno',B('kfs','Celá obrazovka / zpět (Esc)','ytFs()','⛶'))}
+  SEC('Okno',B('ksn','Snímek obrazovky: uloží aktuální obraz videa i s názvem akce, kresbami a komentářem jako obrázek PNG (u videa z disku)','ksnap()','📷')+B('ksw','Stopky v pravém dolním rohu videa: čas od začátku klipu akce do jeho konce','kswT()','⏱',KSW)+B('kfs','Celá obrazovka / zpět (Esc)','ytFs()','⛶'))}
 var ZM={s:1,x:0,y:0},zs=0,zd=null;
 function zclamp(){ZM.s=Math.min(8,Math.max(1,ZM.s));ZM.x=Math.min(0,Math.max(100*(1-ZM.s),ZM.x));ZM.y=Math.min(0,Math.max(100*(1-ZM.s),ZM.y))}
 function zapp(){var e=$('ypz');if(e&&e.style)e.style.transform=ZM.s===1?'':'translate('+ZM.x.toFixed(3)+'%,'+ZM.y.toFixed(3)+'%) scale('+ZM.s.toFixed(4)+')';var b=$('kzr');if(b)b.textContent=(Math.round(ZM.s*10)/10)+'×';var o=$('zov');if(o&&o.style){o.style.cursor=zs?'crosshair':ZM.s>1?'grab':'default';o.style.pointerEvents=kon&&!zs?'none':'auto'}sa('kzb','aria-pressed',zs)}
@@ -1145,7 +1150,7 @@ function vxMsg(t,er){var o=$('vxs');if(o){o.className=er?'er':'ok';o.textContent
 function vxWait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function vxOnce(el,ev,ms){return new Promise(function(res){var d=false,f=function(){if(d)return;d=true;el.removeEventListener(ev,f);res()};el.addEventListener(ev,f);setTimeout(f,ms)})}
 function vxWrap(g,t,x,y,mw,lh){var w=String(t).split(/\s+/),l='';w.forEach(function(q){var n=l?l+' '+q:q;if(g.measureText(n).width>mw&&l){g.fillText(l,x,y);y+=lh;l=q}else l=n});if(l){g.fillText(l,x,y);y+=lh}return y}
-function vxFrame(g,W,H,e,v,cap,sub){
+function vxFrame(g,W,H,e,v,cap,sub,tm){
   g.fillStyle='#000';g.fillRect(0,0,W,H);
   if(v&&v.videoWidth){var sc=Math.min(W/v.videoWidth,H/v.videoHeight),dw=v.videoWidth*sc,dh=v.videoHeight*sc;g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh)}
   var a=annOf(evKey(e));g.save();(S.annAll||[]).concat(a&&a.d?a.d:[]).forEach(function(sh){kshape(g,sh,W,H)});g.restore();
@@ -1157,7 +1162,14 @@ function vxFrame(g,W,H,e,v,cap,sub){
   g.fillStyle='rgba(0,0,0,.62)';g.fillRect(0,0,W,th);
   g.fillStyle='#fff';g.font='bold 26px system-ui,Arial,sans-serif';g.fillText(cap,20,36);
   var y=36;if(sub){g.font='18px system-ui,Arial,sans-serif';g.fillStyle='#ddd';y+=28;g.fillText(sub,20,y)}
-  if(cl.length){g.font='22px system-ui,Arial,sans-serif';g.fillStyle='#fdd835';y+=34;cl.forEach(function(q){g.fillText(q,20,y);y+=30})}}
+  if(cl.length){g.font='22px system-ui,Arial,sans-serif';g.fillStyle='#fdd835';y+=34;cl.forEach(function(q){g.fillText(q,20,y);y+=30})}
+  if(tm){g.font='bold 34px ui-monospace,Consolas,monospace';var tw=g.measureText(tm).width;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(W-tw-44,H-64,tw+32,48);g.fillStyle='#fff';g.fillText(tm,W-tw-28,H-28)}}
+function ksnap(){var e=LST[YI];if(!e){alert_('Nejdřív vyber akci v seznamu.');return}var v=lvEl(),W=1280,H=720;if(v&&v.videoWidth>=1920){W=1920;H=1080}
+  var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),m=e.m,li=LST.indexOf(e),cap=(li+1)+'/'+LST.length+' · '+SK[e.k]+' · #'+e.p+' '+pname(e)+' · '+elab(e)+' · Set '+e.s+' · stav '+e.sc,sub=m.home+' – '+m.away+' ('+fd(m.date)+')';
+  var tot=Math.max(0,(YT.t1||0)-(YT.t0||0)),el=Math.min(tot,Math.max(0,kcur()-(YT.t0||0)));
+  try{vxFrame(g,W,H,e,v,cap,sub,KSW?kswTxt(el,tot):'');c.toBlob(function(b){if(!b){alert_('Snímek se nepodařilo vytvořit.');return}var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='snimek-akce-'+(li+1)+'-'+e.k+'-'+e.p+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},4000);var o=$('vxs');if(o){o.className='ok';o.textContent=v?'Snímek uložen (PNG).':'Snímek uložen – u videa z YouTube jde zachytit jen popis, kresby a komentář (obraz videa prohlížeč nepustí). Pro celý snímek použij video z disku.'}else if(!v)alert_('Snímek uložen – u videa z YouTube jde zachytit jen popis, kresby a komentář. Pro celý snímek použij video z disku.')},'image/png')}catch(x){alert_('Snímek se nepodařilo vytvořit: '+x.message)}}
+function alert_(t){var o=$('ypc');if(o){var d=document.createElement('div');d.className='cm';d.textContent=t;o.appendChild(d);o.style.display='block';setTimeout(function(){kcap()},3500)}else{try{window.alert(t)}catch(x){}}}
+
 function vxCancel(){VXC=true;vxMsg('Ruším…')}
 async function vexp(){
   if(VXB)return;
@@ -1180,10 +1192,10 @@ async function vexp(){
       if(!v){v=vids[m.id]=document.createElement('video');v.muted=false;v.playsInline=true;v.preload='auto';v.src=LVID[m.id].url;await vxOnce(v,'loadedmetadata',15000);if(ctx){try{ctx.createMediaElementSource(v).connect(dst)}catch(x){}}}
       var t=Math.round(e.vt+(+m.off||0)),a0=Math.max(0,t-pre),a1=t+post;
       v.currentTime=a0;await vxOnce(v,'seeked',6000);
-      var tc=Date.now();while(Date.now()-tc<1200&&!VXC){vxFrame(g,W,H,e,v,cap,sub);await new Promise(function(r){requestAnimationFrame(r)})}
+      var tc=Date.now();while(Date.now()-tc<1200&&!VXC){vxFrame(g,W,H,e,v,cap,sub,KSW?kswTxt(0,a1-a0):'');await new Promise(function(r){requestAnimationFrame(r)})}
       try{await v.play()}catch(x){}
       var tw=Date.now();
-      await new Promise(function(res){(function f(){if(VXC||v.ended||v.currentTime>=a1||Date.now()-tw>(a1-a0)*1000+7000){res();return}vxFrame(g,W,H,e,v,cap,sub);requestAnimationFrame(f)})()});
+      await new Promise(function(res){(function f(){if(VXC||v.ended||v.currentTime>=a1||Date.now()-tw>(a1-a0)*1000+7000){res();return}vxFrame(g,W,H,e,v,cap,sub,KSW?kswTxt(Math.max(0,v.currentTime-a0),a1-a0):'');requestAnimationFrame(f)})()});
       v.pause();
     }
     var stopped=new Promise(function(r){rec.onstop=r});rec.stop();await stopped;
@@ -1211,7 +1223,7 @@ function vidSec(dr){
   return'<div class="card" id="vsec">'+css+'<h2>AKCE A VIDEO ('+LST.length+' akcí)</h2>'+(dr?'<div class="row" style="margin:0 0 10px"><span><b>Výběr z tabulky:</b> '+esc(dlab(dr))+'</span><button class="btn" onclick="DR=null;QR=null;SELE=null;go2()">↩ ZOBRAZIT VŠECHNY AKCE</button></div>':'')+
    '<div class="vs-g"><div id="vf"><div class="vid" style="display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:#fff">Klikni na akci v seznamu a spustí se video z YouTube.</div></div><div class="vs-r">'+kstrip()+'</div></div>'+
    '<div id="xo"></div><div class="evl" id="evl">'+
-   LST.slice(0,shown).map(function(e,i){var a=annOf(evKey(e));return'<div class="ev" id="ev'+i+'" onclick="playEv('+i+')"><input type="checkbox" class="xc" title="Vybrat pro export"'+(XS[evKey(e)]?' checked':'')+' onclick="event.stopPropagation()" onchange="xs('+i+',this.checked);this.blur()"><span class="evn">'+(i+1)+'</span><div class="ic '+ecl(e.e)+'">'+esc(e.e)+'</div>'+(e.k==='A'&&e.c?'<div title="Kód útoku" style="height:28px;min-width:28px;box-sizing:border-box;padding:0 6px;border:2px solid #1D1D1B;border-radius:14px;flex:none;background:var(--bg);color:var(--ink);font:800 12px system-ui;display:flex;align-items:center;justify-content:center">'+esc(String(e.c).toUpperCase())+'</div>':(LST.some(function(x){return x.k==='A'&&x.c})?'<div style="width:28px;flex:none"></div>':''))+'<div class="evc"><b>'+SK[e.k]+'</b> · #'+e.p+' '+esc(pname(e))+' · '+elab(e)+'<small>'+(LST.some(function(x){return x.m!==e.m})?esc(e.m.home+' – '+e.m.away)+' · ':'')+'Set '+e.s+' · stav '+esc(e.sc.replace(/^(\d):/,'0$1:').replace(/:(\d)$/,':0$1'))+' · video '+mmss(e.vt+(+e.m.off||0))+'</small><i class="rtx" id="rt'+i+'"'+(a&&a.c?' style="display:block"':'')+'>'+(a&&a.c?'💬 '+esc(a.c):'')+'</i></div><div class="ra"><button class="ib" id="rc'+i+'" aria-pressed="'+!!(a&&a.c)+'" title="Komentář k akci" onclick="event.stopPropagation();rowAct('+i+',\'c\')">💬</button><button class="ib" id="rd'+i+'" aria-pressed="'+!!(a&&a.d&&a.d.length)+'" title="Kreslit do videa" onclick="event.stopPropagation();rowAct('+i+',\'d\')">✎</button></div>'+ytl(e)+'</div>'}).join('')+
+   LST.slice(0,shown).map(function(e,i){var a=annOf(evKey(e));return'<div class="ev" id="ev'+i+'" onclick="playEv('+i+')"><input type="checkbox" class="xc" title="Vybrat pro export"'+(XS[evKey(e)]?' checked':'')+' onclick="event.stopPropagation()" onchange="xs('+i+',this.checked);this.blur()"><span class="evn">'+(i+1)+'</span><div class="ic '+ecl(e.e)+'">'+esc(e.e)+'</div>'+(e.k==='A'&&e.c?'<div title="Kód útoku" style="height:28px;min-width:28px;box-sizing:border-box;padding:0 6px;border:2px solid #1D1D1B;border-radius:14px;flex:none;background:var(--bg);color:var(--ink);font:800 12px system-ui;display:flex;align-items:center;justify-content:center">'+esc(String(e.c).toUpperCase())+'</div>':(LST.some(function(x){return x.k==='A'&&x.c})?'<div style="width:28px;flex:none"></div>':''))+'<div class="evc"><b>'+SK[e.k]+'</b> · #'+e.p+' '+esc(pname(e))+' · '+elab(e)+'<small>'+(LST.some(function(x){return x.m!==e.m})?esc(e.m.home+' – '+e.m.away)+' · ':'')+'Set '+e.s+' · stav '+esc(e.sc.replace(/^(\d):/,'0$1:').replace(/:(\d)$/,':0$1'))+' · video '+mmss(e.vt+(+e.m.off||0))+'</small><i class="rtx" id="rt'+i+'"'+(a&&a.c?' style="display:block"':'')+'>'+(a&&a.c?'💬 '+esc(a.c):'')+'</i></div>'+rotIco(e)+'<div class="ra"><button class="ib" id="rc'+i+'" aria-pressed="'+!!(a&&a.c)+'" title="Komentář k akci" onclick="event.stopPropagation();rowAct('+i+',\'c\')">💬</button><button class="ib" id="rd'+i+'" aria-pressed="'+!!(a&&a.d&&a.d.length)+'" title="Kreslit do videa" onclick="event.stopPropagation();rowAct('+i+',\'d\')">✎</button></div>'+ytl(e)+'</div>'}).join('')+
    (LST.length>shown?'<button class="btn" style="width:100%" onclick="shown+=80;go2()">ZOBRAZIT DALŠÍ AKCE ('+(LST.length-shown)+')</button>':'')+'</div>'+
    '<p class="mut" style="font-size:11px;margin:6px 0 0">Zkratky: Mezerník start/stop · Enter další · Backspace předchozí · ↑↓ ±1 s · ←→ snímek · Num +/− zoom, Num 0 původní, Num 4/6/8/2 posun · tažení myší = posun přiblíženého obrazu · kolečko = snímek vpřed/zpět · Esc zavře celou obrazovku</p></div>';
 }
@@ -1294,11 +1306,12 @@ function lvUi(){
 if(typeof window!=='undefined'&&typeof window.addEventListener==='function')setTimeout(function(){try{lvInit()}catch(e){}},50);
 
 /* ---------- Krokování po snímcích: 30 / 60 sn/s ---------- */
-function kfpt(){if(S.fps&&S.fps!==FPS)FPS=S.fps;return'⏯ '+FPS+' sn/s'}
+var LFPS=0;
+function kfpt(){if(S.fps&&S.fps!==FPS)FPS=S.fps;return'⏯ '+(LFPS&&!S.fpsMan&&lvEl()?String(LFPS).replace('.',',')+' sn/s (auto)':FPS+' sn/s')}
 function kfpl(){var b=$('kfp');if(b)b.textContent=kfpt()}
-function kfps(){FPS=FPS===30?60:30;S.fps=FPS;S.fpsMan=1;sv();kfpl()}
-function kfpAuto(x){if(S.fpsMan||!x||typeof x.requestVideoFrameCallback!=='function')return;var last=null,ds=[],c=0;
-  var cb=function(now,meta){if(last!=null&&meta.mediaTime>last)ds.push(meta.mediaTime-last);last=meta.mediaTime;if(++c<14)x.requestVideoFrameCallback(cb);else if(ds.length>4){ds.sort(function(a,b){return a-b});var f=1/ds[Math.floor(ds.length/2)],best=[24,25,30,50,60].reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a});FPS=best>=45?60:30;kfpl()}};
+function kfps(){if(lvEl()){if(!S.fpsMan){S.fpsMan=1;S.fps=FPS=30}else if(S.fps===30){S.fps=FPS=60}else{S.fpsMan=0;S.fps=0;FPS=LFPS>=45?60:30}}else{FPS=FPS===30?60:30;S.fps=FPS;S.fpsMan=1}sv();kfpl()}
+function kfpAuto(x){LFPS=0;if(!x||typeof x.requestVideoFrameCallback!=='function')return;var last=null,ds=[],c=0;
+  var cb=function(now,meta){if(last!=null&&meta.mediaTime>last)ds.push(meta.mediaTime-last);last=meta.mediaTime;if(++c<14)x.requestVideoFrameCallback(cb);else if(ds.length>4){ds.sort(function(a,b){return a-b});var f=1/ds[Math.floor(ds.length/2)],best=[23.976,24,25,29.97,30,50,59.94,60].reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a});LFPS=best;if(!S.fpsMan)FPS=best>=45?60:30;kfpl()}};
   try{x.requestVideoFrameCallback(cb)}catch(e){}}
 
 </script>
