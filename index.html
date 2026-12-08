@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 61</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 62</footer>
   </main>
 
   <script>
@@ -626,7 +626,7 @@ function distAtt(ms,isOwn){
         var pv=q>i?ev[q-1]:null,cat='own',sn='',cl='';
         if(pv&&pv[0]===ti&&pv[2]==='E'){cat='set';sn=pl[pv[1]]||('č. '+pv[1]);cl=String(pv[17]||'').toUpperCase();if(!/^K[A-Z0-9]$/.test(cl))cl=''}
         else if(pv&&pv[0]!==ti)cat=pv[2]==='R'?'R':pv[2]==='F'?'F':pv[2]==='D'?'D':'X';
-        out.push({e:mkE(m,ti,a,q),z:+a[6]||0,rot:a[14]||0,sname:sn,rec:isRec,rev:isRec&&recEv?recEv[4]:'',tg:cat==='set'&&pv?String(pv[18]||'').toUpperCase().replace(/[^A-Z]/g,''):'',sz:cat==='set'&&pv?(String(a[12]||'').toUpperCase()==='X7'?3:(+pv[8]||+a[6]||0)):0,pz:cat==='set'&&q-2>=i&&ev[q-2][0]===ti&&/[RDF]/.test(ev[q-2][2])?+ev[q-2][8]||0:0,psb:cat==='set'&&q-2>=i&&ev[q-2][0]===ti?String(ev[q-2][11]||'').toUpperCase():'',pe:cat==='set'&&q-2>=i&&ev[q-2][0]===ti?ev[q-2][4]:'',bal:bal,cat:cat,call:cl});
+        out.push({e:mkE(m,ti,a,q),z:+a[6]||0,rot:a[14]||0,sname:sn,rec:isRec,rev:isRec&&recEv?recEv[4]:'',tg:cat==='set'&&pv?String(pv[18]||'').toUpperCase().replace(/[^A-Z]/g,''):'',sz:cat==='set'&&pv?(String(pv[18]||'').toUpperCase().replace(/[^A-Z]/g,'')==='S'||String(a[12]||'').toUpperCase()==='PP'?1:(String(a[12]||'').toUpperCase()==='X7'?3:(+pv[8]||+a[6]||0))):0,ps:cat==='set'&&q-2>=i&&ev[q-2][0]===ti?String(ev[q-2][2]||''):'',pz:cat==='set'&&q-2>=i&&ev[q-2][0]===ti&&/[RDF]/.test(ev[q-2][2])?+ev[q-2][8]||0:0,psb:cat==='set'&&q-2>=i&&ev[q-2][0]===ti?String(ev[q-2][11]||'').toUpperCase():'',pe:cat==='set'&&q-2>=i&&ev[q-2][0]===ti?ev[q-2][4]:'',bal:bal,cat:cat,call:cl});
       }
       i=j+1;
     }
@@ -739,21 +739,25 @@ function scDiag(ms){
   var rows='';ms.forEach(function(m){var o=m.scr||{};Object.keys(o).forEach(function(k){var f=o[k],P=scPath(f);rows+='<tr><td>'+esc(k)+'</td><td style="text-align:left">'+esc(f.slice(1).join(' ; '))+'</td><td>'+(P?P.map(function(p){return p[0]+'/'+p[1]}).join(' → '):'–')+'</td></tr>'})});
   return'<div class="tw" style="margin-top:8px"><table class="dv-tbl"><thead><tr><th>Kód</th><th>Zápis v souboru (pole 2 a dál)</th><th>Čtená dráha (sloupec/řádek)</th></tr></thead><tbody>'+(rows||'<tr><td colspan="3">V souboru není sekce setter callů, nebo utkání nahraj znovu (po verzi 25).</td></tr>')+'</tbody></table></div>'}
 function scCell(L,code,pct,idx,codes){
-  var n=L.length,zc={},zp={4:[2,1],3:[1,1],2:[0,1],5:[2,0],6:[1,0],1:[0,0]},mx=0,nz=0,tg={},k=0,er=0,bl=0,W=42,H1=39,H2=78,RB={};
-  L.forEach(function(r){var z=({7:5,8:6,9:1})[r.sz]||r.sz||0;if(zp[z]){zc[z]=(zc[z]||[]);zc[z].push(r)}else nz++;
+  /* Vzhled podle DataVolley: bílé pole poloviny hřiště, síť dole (šedá), tenká čára = 3m. Útočné zóny BEZ barvy – jen rámeček s % + písmeno nahrávky (B/C/F/P/S) a pod ním počet.
+     Barevné plochy = zóna PŘIHRÁVKY podle jejího kódu: # zelená, + žlutá (obě vždy uprostřed), ! šedá, − / = červená (na skutečné zóně dopadu). */
+  var n=L.length,zc={},zp={4:[2,1],3:[1,1],2:[0,1],5:[2,0],6:[1,0],1:[0,0]},nz=0,tg={},k=0,er=0,bl=0,W=42,H1=34,H2=82,RB={},mz=function(z){return({7:5,8:6,9:1})[z]||z||0};
+  L.forEach(function(r){var z=mz(r.sz);if(zp[z]){(zc[z]=zc[z]||[]).push(r)}else nz++;
     if(r.tg)tg[r.tg]=(tg[r.tg]||0)+1;if(r.e.e==='#')k++;else if(r.e.e==='=')er++;else if(r.e.e==='/')bl++;
-    var pz=({7:5,8:6,9:1})[r.pz]||r.pz;if(zp[pz]){var key=pz+(r.psb||'')+(r.pe==='#'?'g':r.pe==='+'?'y':'n');RB[key]=RB[key]||{z:pz,sb:r.psb||'',c:r.pe==='#'?'#00ff00':r.pe==='+'?'#ffff00':'#808080',n:0};RB[key].n++}});
-  Object.keys(zc).forEach(function(z){if(zc[z].length>mx)mx=zc[z].length});
+    if(/[RDF]/.test(r.ps||'')&&r.pe){var q=r.pe,c=q==='#'?'g':q==='+'?'y':q==='!'?'s':'r',pz=(q==='#'||q==='+')?3:mz(r.pz);if(zp[pz]){RB[pz]=RB[pz]||{g:0,y:0,s:0,r:0,n:0};RB[pz][c]++;RB[pz].n++}}});
+  var CL={g:'#00ff00',y:'#ffff00',s:'#808080',r:'#ff0000'},CN={g:'dokonalá #',y:'pozitivní +',s:'OK !',r:'špatná − / ='};
   var g='',rb='',zl=function(a){var t={},b='',m=0;a.forEach(function(r){if(r.tg)t[r.tg]=(t[r.tg]||0)+1});Object.keys(t).forEach(function(k){if(t[k]>m){m=t[k];b=k}});return esc(b)};
-  [4,3,2,5,6,1].forEach(function(z){var p=zp[z],a=zc[z]||[],x=p[0]*W,y=p[1]?H2:0,h=p[1]?H1:H2,col=a.length?'#ff0000':'transparent',pc=Math.round(100*a.length/n)+'%',tw=pc.length*6.2+7;
-    g+='<g'+(a.length?' style="cursor:pointer" onclick="event.stopPropagation();xk('+xAdd('Setter call '+code+' · nahráno do zóny '+z,a.map(function(r){return r.e}))+')"':'')+'><rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+h+'" fill="'+col+'" stroke="'+(a.length?'none':'#e4e4e4')+'" stroke-width=".5"/>'+(a.length?'<rect x="'+(x+2).toFixed(1)+'" y="'+(y+h/2-9).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="11" fill="#ffffe0" stroke="#000" stroke-width=".6"/><text x="'+(x+2+tw/2).toFixed(1)+'" y="'+(y+h/2-1).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="800" fill="#000">'+pc+'</text><text x="'+(x+4+tw).toFixed(1)+'" y="'+(y+h/2-1).toFixed(1)+'" font-size="8" font-weight="800" fill="#8b0000">'+zl(a)+'</text><text x="'+(x+2+tw/2).toFixed(1)+'" y="'+(y+h/2+12).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#000">'+a.length+'</text>':'<text x="'+(x+W/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="10" fill="#d8d8d8">'+z+'</text>')+'</g>'});
-  var SB={A:[-.25,-.25],B:[.25,-.25],C:[-.25,.25],D:[.25,.25]};
-  Object.keys(RB).forEach(function(key){var o=RB[key],p=zp[o.z],off=SB[o.sb]||[0,0],h=p[1]?H1:H2,cx=p[0]*W+W/2+off[0]*W,cy=(p[1]?H2:0)+h/2+off[1]*h,sw=Math.min(W-4,16+3*Math.min(o.n,6)),sh=Math.min(h-4,10+3*Math.min(o.n,6));
-    rb+='<rect x="'+(cx-sw/2).toFixed(1)+'" y="'+(cy-sh/2).toFixed(1)+'" width="'+sw+'" height="'+sh+'" fill="'+o.c+'" fill-opacity=".95" stroke="none"><title>příjem '+o.n+'×</title></rect>'});
+  Object.keys(RB).forEach(function(z){var o=RB[z],p=zp[z],front=!!p[1],h=front?H1:H2*.5,x=p[0]*W,y=front?H2:H2-h,cx=x,tt='příjem '+o.n+'×: ';
+    ['g','y','s','r'].forEach(function(c){if(!o[c])return;var w=W*o[c]/o.n;rb+='<rect x="'+cx.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+CL[c]+'" stroke="none"><title>'+tt+CN[c]+' '+o[c]+'×</title></rect>';cx+=w})});
+  [4,3,2,5,6,1].forEach(function(z){var a=zc[z];if(!a)return;var p=zp[z],front=!!p[1],x=p[0]*W,pc=Math.round(100*a.length/n)+'%',tag=zl(a),tw=pc.length*5.6+6,tgw=tag?7:0,bx=x+(W-tw-tgw)/2,by=front?H2-12:H2*.42-6,cyc=by+24;
+    g+='<g style="cursor:pointer" onclick="event.stopPropagation();xk('+xAdd('Setter call '+code+' · nahráno do zóny '+z,a.map(function(r){return r.e}))+')"><rect x="'+x+'" y="'+(front?H2:0)+'" width="'+W+'" height="'+(front?H1:H2)+'" fill="transparent"/>'+
+      '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+tw.toFixed(1)+'" height="12" fill="#ffffe0" stroke="#000" stroke-width=".6"/><text x="'+(bx+tw/2).toFixed(1)+'" y="'+(by+9.5).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="800" fill="#000">'+pc+'</text>'+
+      (tag?'<text x="'+(bx+tw+1.5).toFixed(1)+'" y="'+(by+9)+'" font-size="8" font-weight="800" fill="#8b0000">'+tag+'</text>':'')+
+      '<text x="'+(x+W/2).toFixed(1)+'" y="'+cyc.toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="#000">'+a.length+'</text></g>'});
   var tgs=Object.keys(tg).sort(function(a,b){return tg[b]-tg[a]}).slice(0,5).map(function(t){return'<span class="sct">'+esc(t)+' '+Math.round(100*tg[t]/n)+'%</span>'}).join('');
   var ev=L.map(function(r){return r.e}),arw=scDb(codes||[code],SCMS,3*W,H1+H2,codes?1.8:2.8);
   return'<div class="scc"><div class="sch"><span class="scl'+(code==='Tot'?' tot':'')+'" style="cursor:pointer" title="Celá skupina akcí" onclick="xk('+xAdd('Setter call '+code,ev)+')">'+esc(code)+'</span><span class="scn"><i>N</i><b class="clk" onclick="xk('+xAdd('Setter call '+code,ev)+')">'+n+'</b></span><span class="scn"><i>%</i><b>'+pct+'</b></span></div>'+
-    '<svg viewBox="0 0 '+(3*W)+' '+(H1+H2)+'" width="100%" style="display:block;background:#fff;border:1px solid #000;cursor:pointer" title="Klepnutí na čtverec = akce do dané zóny · klepnutí mimo čtverce nebo na štítek = celá skupina akcí" onclick="xk('+xAdd('Setter call '+code,ev)+')">'+g+rb+arw+'<line x1="0" y1="'+(H1+H2-1.5)+'" x2="'+(3*W)+'" y2="'+(H1+H2-1.5)+'" stroke="#808080" stroke-width="3" pointer-events="none"/></svg>'+
+    '<svg viewBox="0 0 '+(3*W)+' '+(H1+H2)+'" width="100%" style="display:block;background:#fff;border:1px solid #000;cursor:pointer" title="Klepnutí na číslo nebo % = akce do dané zóny · klepnutí jinam nebo na štítek = celá skupina akcí" onclick="xk('+xAdd('Setter call '+code,ev)+')">'+rb+'<line x1="0" y1="'+H2+'" x2="'+(3*W)+'" y2="'+H2+'" stroke="#000" stroke-width=".8" pointer-events="none"/>'+arw+g+'<line x1="0" y1="'+(H1+H2-1.5)+'" x2="'+(3*W)+'" y2="'+(H1+H2-1.5)+'" stroke="#808080" stroke-width="3" pointer-events="none"/></svg>'+
     '<div class="scf">'+(tgs?'<div>'+tgs+'</div>':'')+'<div>Bod '+Math.round(100*k/n)+'% · Efekt. '+Math.round(100*(k-er-bl)/n)+'%'+(nz?' · bez zóny '+nz:'')+'</div></div></div>'}
 function scHtml(ms,isOwn){
   XD=[];SCMS=ms;
