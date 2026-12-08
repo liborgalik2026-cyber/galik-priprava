@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 58</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 59</footer>
   </main>
 
   <script>
@@ -726,30 +726,30 @@ function scPath(f){if(!f)return null;var P=[],t=String(f[8]||'').match(/\d+/g);
   return P.length>=2?P:null}
 function scPt(p,W3,H){var c=p[0],r=p[1];if(r>50){c=101-c;r=101-r}if(!scfx)c=101-c;if(scfy)r=51-r;return[(c-0.5)/100*W3,Math.min(H-2,Math.max(2,(r-0.5)/50*H))]}
 function scArrow(P,W3,H,w){
-  var pts=P.map(function(p){return scPt(p,W3,H)}),d=pts.map(function(p,i){return(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' '),a=pts[pts.length-1],b=pts[pts.length-2],
-    an=Math.atan2(a[1]-b[1],a[0]-b[0]),hl=6+w,q=function(da){return(a[0]-hl*Math.cos(an+da)).toFixed(1)+','+(a[1]-hl*Math.sin(an+da)).toFixed(1)};
-  return'<path d="'+d+'" fill="none" stroke="#111" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><polygon points="'+a[0].toFixed(1)+','+a[1].toFixed(1)+' '+q(.45)+' '+q(-.45)+'" fill="#111"/>'}
+  var b=scPt(P[0],W3,H),a=scPt(P[P.length-1],W3,H),dx=a[0]-b[0],dy=a[1]-b[1],len=Math.sqrt(dx*dx+dy*dy)||1,an=Math.atan2(dy,dx),hl=Math.min(len*.7,7+w*1.6),
+    q=function(da){return(a[0]-hl*Math.cos(an+da)).toFixed(1)+','+(a[1]-hl*Math.sin(an+da)).toFixed(1)},e=[a[0]-Math.cos(an)*hl*.8,a[1]-Math.sin(an)*hl*.8];
+  return'<line x1="'+b[0].toFixed(1)+'" y1="'+b[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#000" stroke-width="'+w+'" stroke-linecap="butt"/><polygon points="'+a[0].toFixed(1)+','+a[1].toFixed(1)+' '+q(.5)+' '+q(-.5)+'" fill="#fff" stroke="#000" stroke-width="'+(w*.55).toFixed(1)+'" stroke-linejoin="miter"/>'}
 function scDb(codes,ms,W3,H,w){
   var out='',seen={};codes.forEach(function(c){if(seen[c])return;seen[c]=1;for(var i=0;i<ms.length;i++){var o=ms[i].scr&&ms[i].scr[c],P=scPath(o);if(P){out+=scArrow(P,W3,H,w);break}}});return out}
 function scDiag(ms){
   var rows='';ms.forEach(function(m){var o=m.scr||{};Object.keys(o).forEach(function(k){var f=o[k],P=scPath(f);rows+='<tr><td>'+esc(k)+'</td><td style="text-align:left">'+esc(f.slice(1).join(' ; '))+'</td><td>'+(P?P.map(function(p){return p[0]+'/'+p[1]}).join(' → '):'–')+'</td></tr>'})});
   return'<div class="tw" style="margin-top:8px"><table class="dv-tbl"><thead><tr><th>Kód</th><th>Zápis v souboru (pole 2 a dál)</th><th>Čtená dráha (sloupec/řádek)</th></tr></thead><tbody>'+(rows||'<tr><td colspan="3">V souboru není sekce setter callů, nebo utkání nahraj znovu (po verzi 25).</td></tr>')+'</tbody></table></div>'}
 function scCell(L,code,pct,idx,codes){
-  var n=L.length,zc={},zp={4:[2,1],3:[1,1],2:[0,1],5:[2,0],6:[1,0],1:[0,0]},mx=0,nz=0,tg={},k=0,er=0,bl=0,W=42,H1=27,H2=55,RB={};
+  var n=L.length,zc={},zp={4:[2,1],3:[1,1],2:[0,1],5:[2,0],6:[1,0],1:[0,0]},mx=0,nz=0,tg={},k=0,er=0,bl=0,W=42,H1=39,H2=78,RB={};
   L.forEach(function(r){var z=({7:5,8:6,9:1})[r.sz]||r.sz||0;if(zp[z]){zc[z]=(zc[z]||[]);zc[z].push(r)}else nz++;
     if(r.tg)tg[r.tg]=(tg[r.tg]||0)+1;if(r.e.e==='#')k++;else if(r.e.e==='=')er++;else if(r.e.e==='/')bl++;
-    var pz=({7:5,8:6,9:1})[r.pz]||r.pz;if(zp[pz]){var key=pz+(r.psb||'')+(r.pe==='#'?'g':r.pe==='+'?'y':'n');RB[key]=RB[key]||{z:pz,sb:r.psb||'',c:r.pe==='#'?'#1fb34d':r.pe==='+'?'#f2c200':'#8a8a8a',n:0};RB[key].n++}});
+    var pz=({7:5,8:6,9:1})[r.pz]||r.pz;if(zp[pz]){var key=pz+(r.psb||'')+(r.pe==='#'?'g':r.pe==='+'?'y':'n');RB[key]=RB[key]||{z:pz,sb:r.psb||'',c:r.pe==='#'?'#00ff00':r.pe==='+'?'#ffff00':'#808080',n:0};RB[key].n++}});
   Object.keys(zc).forEach(function(z){if(zc[z].length>mx)mx=zc[z].length});
   var g='',rb='',zl=function(a){var t={},b='',m=0;a.forEach(function(r){if(r.tg)t[r.tg]=(t[r.tg]||0)+1});Object.keys(t).forEach(function(k){if(t[k]>m){m=t[k];b=k}});return esc(b)};
-  [4,3,2,5,6,1].forEach(function(z){var p=zp[z],a=zc[z]||[],x=p[0]*W,y=p[1]?H2:0,h=p[1]?H1:H2,col=a.length?'rgba(216,33,40,'+(0.15+0.7*a.length/mx).toFixed(2)+')':'transparent';
-    g+='<g'+(a.length?' style="cursor:pointer" onclick="xk('+xAdd('Setter call '+code+' · nahráno do zóny '+z,a.map(function(r){return r.e}))+')"':'')+'><rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+h+'" fill="'+col+'" stroke="var(--line)"/>'+(a.length?'<text x="'+(x+3)+'" y="'+(y+10)+'" font-size="9.5" font-weight="800" fill="var(--ink)">'+Math.round(100*a.length/n)+'%</text><text x="'+(x+W-3)+'" y="'+(y+10)+'" text-anchor="end" font-size="9" font-weight="800" fill="#d82128">'+zl(a)+'</text><text x="'+(x+W-3)+'" y="'+(y+h-3)+'" text-anchor="end" font-size="8.5" fill="var(--ink)">'+a.length+'</text>':'<text x="'+(x+W/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="10" fill="var(--line)">'+z+'</text>')+'</g>'});
+  [4,3,2,5,6,1].forEach(function(z){var p=zp[z],a=zc[z]||[],x=p[0]*W,y=p[1]?H2:0,h=p[1]?H1:H2,col=a.length?'#ff0000':'transparent',pc=Math.round(100*a.length/n)+'%',tw=pc.length*6.2+7;
+    g+='<g'+(a.length?' style="cursor:pointer" onclick="xk('+xAdd('Setter call '+code+' · nahráno do zóny '+z,a.map(function(r){return r.e}))+')"':'')+'><rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+h+'" fill="'+col+'" stroke="'+(a.length?'none':'#e4e4e4')+'" stroke-width=".5"/>'+(a.length?'<rect x="'+(x+2).toFixed(1)+'" y="'+(y+h/2-9).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="11" fill="#ffffe0" stroke="#000" stroke-width=".6"/><text x="'+(x+2+tw/2).toFixed(1)+'" y="'+(y+h/2-1).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="800" fill="#000">'+pc+'</text><text x="'+(x+4+tw).toFixed(1)+'" y="'+(y+h/2-1).toFixed(1)+'" font-size="8" font-weight="800" fill="#8b0000">'+zl(a)+'</text><text x="'+(x+2+tw/2).toFixed(1)+'" y="'+(y+h/2+12).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#000">'+a.length+'</text>':'<text x="'+(x+W/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="10" fill="#d8d8d8">'+z+'</text>')+'</g>'});
   var SB={A:[-.25,-.25],B:[.25,-.25],C:[-.25,.25],D:[.25,.25]};
-  Object.keys(RB).forEach(function(key){var o=RB[key],p=zp[o.z],off=SB[o.sb]||[0,0],h=p[1]?H1:H2,cx=p[0]*W+W/2+off[0]*W,cy=(p[1]?H2:0)+h/2+off[1]*h,sw=Math.min(W-6,10+2*Math.min(o.n,6)),sh=Math.min(h-6,7+1.5*Math.min(o.n,6));
-    rb+='<rect x="'+(cx-sw/2).toFixed(1)+'" y="'+(cy-sh/2).toFixed(1)+'" width="'+sw+'" height="'+sh+'" fill="'+o.c+'" fill-opacity=".9" stroke="#111" stroke-width=".6"><title>příjem '+o.n+'×</title></rect>'});
+  Object.keys(RB).forEach(function(key){var o=RB[key],p=zp[o.z],off=SB[o.sb]||[0,0],h=p[1]?H1:H2,cx=p[0]*W+W/2+off[0]*W,cy=(p[1]?H2:0)+h/2+off[1]*h,sw=Math.min(W-4,16+3*Math.min(o.n,6)),sh=Math.min(h-4,10+3*Math.min(o.n,6));
+    rb+='<rect x="'+(cx-sw/2).toFixed(1)+'" y="'+(cy-sh/2).toFixed(1)+'" width="'+sw+'" height="'+sh+'" fill="'+o.c+'" fill-opacity=".95" stroke="none"><title>příjem '+o.n+'×</title></rect>'});
   var tgs=Object.keys(tg).sort(function(a,b){return tg[b]-tg[a]}).slice(0,5).map(function(t){return'<span class="sct">'+esc(t)+' '+Math.round(100*tg[t]/n)+'%</span>'}).join('');
-  var ev=L.map(function(r){return r.e}),arw=scDb(codes||[code],SCMS,3*W,H1+H2,codes?1.6:2.6);
-  return'<div class="scc"><div class="sch"><span class="scl'+(code==='Tot'?' tot':'')+'">'+esc(code)+'</span><span class="'+'sp"></span><span class="clk" onclick="xk('+xAdd('Setter call '+code,ev)+')">'+n+'</span><span>'+pct+'%</span></div>'+
-    '<svg viewBox="0 0 '+(3*W)+' '+(H1+H2)+'" width="100%" style="display:block;background:var(--card)">'+g+rb+arw+'<line x1="0" y1="'+(H1+H2-1.5)+'" x2="'+(3*W)+'" y2="'+(H1+H2-1.5)+'" stroke="var(--ink)" stroke-width="3"/></svg>'+
+  var ev=L.map(function(r){return r.e}),arw=scDb(codes||[code],SCMS,3*W,H1+H2,codes?1.8:2.8);
+  return'<div class="scc"><div class="sch"><span class="scl'+(code==='Tot'?' tot':'')+'">'+esc(code)+'</span><span class="scn"><i>N</i><b class="clk" onclick="xk('+xAdd('Setter call '+code,ev)+')">'+n+'</b></span><span class="scn"><i>%</i><b>'+pct+'</b></span></div>'+
+    '<svg viewBox="0 0 '+(3*W)+' '+(H1+H2)+'" width="100%" style="display:block;background:#fff;border:1px solid #000">'+g+rb+arw+'<line x1="0" y1="'+(H1+H2-1.5)+'" x2="'+(3*W)+'" y2="'+(H1+H2-1.5)+'" stroke="#808080" stroke-width="3"/></svg>'+
     '<div class="scf">'+(tgs?'<div>'+tgs+'</div>':'')+'<div>Bod '+Math.round(100*k/n)+'% · Efekt. '+Math.round(100*(k-er-bl)/n)+'%'+(nz?' · bez zóny '+nz:'')+'</div></div></div>'}
 function scHtml(ms,isOwn){
   XD=[];SCMS=ms;
@@ -758,7 +758,7 @@ function scHtml(ms,isOwn){
   if(dset&&sets.indexOf(dset)<0)dset=0;
   var SAall=SA.filter(function(r){return dpass(r,'mbp')}),SA0=SAall.filter(function(r){return!!r.call}),SAf=scr.length?SA0.filter(function(r){return scr.indexOf(r.rot)>=0}):SA0,tot=SAf.length,all0=SA0.length,
     cr=function(n){return SA0.filter(function(r){return r.rot===n}).length};
-  var css='<style>.scr{writing-mode:horizontal-tb;font:800 18px system-ui;min-width:38px;padding-top:4px}.scrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:2px solid var(--ink)}.scg{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:start}.scc{min-width:0}.sce{min-height:1px}.sch{display:flex;gap:6px;align-items:center;font-size:12px;margin-bottom:3px}.scl{background:#8a8a8a;color:#fff;border-radius:3px;padding:1px 7px;font-weight:800}.scl.tot{background:#d82128}.sch .sp{flex:1}.sch .clk{font-weight:800}.scf{font-size:11px;color:var(--mut);margin-top:2px}.sct{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin:0 3px 2px 0;color:var(--ink)}</style>';
+  var css='<style>.scr{writing-mode:horizontal-tb;font:800 18px system-ui;min-width:38px;padding-top:4px}.scrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:2px solid var(--ink)}.scr{background:#000;color:#fff;border-radius:2px;padding:2px 6px;text-align:center;min-width:34px;align-self:flex-start}.scg{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:start}.scc{min-width:0}.sce{min-height:1px}.sch{display:flex;gap:10px;align-items:center;font-size:12px;margin-bottom:3px}.scl{background:#808080;color:#fff;border-radius:2px;padding:3px 8px;font:800 17px system-ui;border:1px solid #444}.scl.tot{background:#ff0000;border-color:#b00}.scn{display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:26px}.scn i{font-style:normal;font-size:10px}.scn b{font-size:12px;font-weight:600}.sch .clk{cursor:pointer;color:inherit;text-decoration:none;border:0}.scf{font-size:11px;color:var(--mut);margin-top:2px}.sct{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin:0 3px 2px 0;color:var(--ink)}</style>';
   var h=css+'<div style="margin-top:4px"><h2 style="margin:0 0 10px;font-size:17px;color:var(--blue)">SETTER CALL</h2>'+
     '<div class="row" style="margin-bottom:8px">'+chp(!scr.length,"scr=[]",'Všechny rotace ('+all0+')')+[1,6,5,4,3,2].map(function(n){return chp(scr.indexOf(n)>=0,"scrt("+n+")",'S'+n+' ('+cr(n)+')',!cr(n)&&scr.indexOf(n)<0)}).join('')+'</div>'+
     '<div class="mut" style="font-size:12px;margin:-2px 0 8px">S1–S6 = zóna, ve které stojí nahrávačka. Jde vybrat více rotací najednou; bez výběru se ukážou všechny.</div>'+
