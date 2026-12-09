@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 70</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 71</footer>
   </main>
 
   <script>
@@ -867,7 +867,7 @@ function vAn(){
   LST=(DR?pick(ms,DR.o===undefined?own:DR.o).filter(dmatch(DR)):(mtab==='qs'?(QR&&QR.ev?QR.ev.slice():[]):mtab==='rot'||mtab==='sc'?FR:FR.filter(function(e){return(!fsk||e.k===fsk)&&fcf(e)}))).sort(srt);
   if(MZF&&mtab==='dir'&&!DR)LST=LST.filter(function(e){return e.k===MZF.kind&&String(MZF.role==='e'?e.x:e.z)===String(MZF.z)});
   if(STF){LST=starAll(ms).sort(srt)}
-  var one=null;if(SELE&&!DR&&!STF&&(mtab==='dir'||mtab==='rot'||mtab==='sc')){LST.forEach(function(x){if(!one&&x.m===SELE.m&&x.n===SELE.n)one=x});if(one)LST=[one]}
+  var one=null;if(SELE&&!DR&&!STF&&(mtab==='dir'||mtab==='rot'||mtab==='sc')){LST.forEach(function(x){if(!one&&x.m===SELE.m&&x.n===SELE.n)one=x});LST=[one||SELE]}
   if(STF||DR||mtab==='dir'||mtab==='rot'||mtab==='sc'||(mtab==='qs'&&QR&&QR.ev))h+=vidSec((STF?{x:1,l:'★ označené akce ve vybraných utkáních'}:null)||(MZF&&mtab==='dir'&&!DR?{x:1,l:SK[MZF.kind]+' – '+(MZF.role==='e'?'dopad do zóny ':'začátek ze zóny ')+MZF.z}:null)||DR||(one?{x:1,l:'1 akce vybraná klepnutím na šipku v mapě'}:null)||(mtab==='qs'&&QR&&QR.ev?{x:1,l:QR.form?'Hledání podle formuláře: '+QR.desc:QR.chain?'Řetězec akcí':'Hledání: '+QT}:null));
   $('v').innerHTML=h;
 }
@@ -875,7 +875,7 @@ function vAn(){
 function ytl(e){var m=e.m,id=yid(vs2===2?m.v2:m.v1)||yid(m.v1)||yid(m.v2);if(!id||LVID[m.id])return'';return'<a class="ytl" title="Otevřít na YouTube" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://www.youtube.com/watch?v='+id+'&t='+Math.max(0,Math.round(e.vt+(+m.off||0))-pre)+'s">↗</a>'}
 var MZF=null;
 function mapZ(kind,role,z){MZF=(MZF&&MZF.kind===kind&&MZF.role===role&&String(MZF.z)===String(z))?null:{kind:kind,role:role,z:z};shown=60;SELE=null;stopP();go2();if(MZF)setTimeout(function(){var v=$('vsec');if(v&&v.scrollIntoView)v.scrollIntoView({behavior:'smooth',block:'start'})},60)}
-function mapPlay(j){var e=MAPE[j];if(!e)return;SELE=e;SELX=false;stopP();go2();
+function mapPlay(j){var e=MAPE[j];if(!e)return;SELE=e;SELX=false;DR=null;if(STF)STF=false;stopP();go2();
   var i=-1;LST.forEach(function(x,k){if(i<0&&x.m===e.m&&x.n===e.n)i=k});
   if(i<0){SELX=true;go2();setTimeout(function(){var d=$('adet');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'nearest'})},60);return}
   setTimeout(function(){var v=$('vsec');if(v&&v.scrollIntoView)v.scrollIntoView({behavior:'smooth',block:'start'});playEv(i);var r=$('ev'+i);if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest'})},60)}
