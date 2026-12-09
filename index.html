@@ -110,7 +110,7 @@ tr.t td{font-weight:800;background:rgba(242,194,0,.2)}
     <h1 id="ttl">GÁLÍK PŘÍPRAVA</h1>
     <nav class="tabs" id="tabs"></nav>
     <div id="v"></div>
-    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 69</footer>
+    <footer style="text-align:center;font-size:12px;margin:24px 0 8px;color:#4a4e55">Tuto verzi vyvíjí Libor Gálík · VERZE 70</footer>
   </main>
 
   <script>
@@ -514,11 +514,14 @@ function jt(i,k){var h=Math.imul(i*2+k+1,2654435761);h^=h>>>15;h=Math.imul(h,224
 function mapSvg(L,kind){
   var cf=MC[kind],Zs=ZZ[cf[0]],Ze=ZZ[cf[1]],E=L.filter(e=>e.k===kind),o='',ar='',nz=0,X=c=>10+c[0]*60+30,Y=c=>10+c[1]*60+(c[1]>2?10:0)+30,cl=(v,m)=>Math.max(-m,Math.min(m,v));
   o+='<style>.zq{fill:transparent;cursor:pointer;pointer-events:all}.zq:hover{fill:rgba(253,225,0,.38)}.zq.on{fill:rgba(253,225,0,.55)}</style>';
-  [ZT,ZB].forEach(Z=>Object.keys(Z).forEach(k=>{var c=Z[k],role=Z===Ze?'e':(Z===Zs?'s':''),on=MZF&&MZF.kind===kind&&MZF.role===role&&String(MZF.z)===String(k);o+=(role?'<rect class="zq'+(on?' on':'')+'" onclick="mapZ(\''+kind+'\',\''+role+'\','+k+')" x="'+(X(c)-30)+'" y="'+(Y(c)-30)+'" width="60" height="60" stroke="#8a97ab" stroke-opacity=".45"><title>Zóna '+k+(role==='e'?' – dopad: ukázat akce, které sem dopadly':' – začátek: ukázat akce, které odsud začaly')+'</title></rect>':'<rect x="'+(X(c)-30)+'" y="'+(Y(c)-30)+'" width="60" height="60" fill="none" stroke="#8a97ab" stroke-opacity=".45"/>')+'<text x="'+(X(c)-27)+'" y="'+(Y(c)-19)+'" font-size="9" fill="#8a97ab" fill-opacity=".6">'+k+'</text>'}));
-  o+='<line x1="0" x2="200" y1="195" y2="195" stroke="currentColor" stroke-width="3"/>';
-  E.forEach((e,i)=>{var a=Zs[e.z],b=Ze[e.x];if(!b)return;nz++;var v=EVC[e.e]?e.e:'!',c=EVC[v],sb=SB[e.u],mr=cf[1]==='T'?-1:1,
-    ex=X(b)+cl(sb?sb[0]*mr*13+jt(i,3)*12:jt(i,3)*44,27),ey=Y(b)+cl(sb?sb[1]*mr*13+jt(i,4)*12:jt(i,4)*44,27),j=MAPE.length,sx='',hit;MAPE.push(e);
-    if(a){var x1=X(a)+cl(jt(i,1)*44,27),y1=Y(a)+cl(jt(i,2)*44,27),cd='x1="'+x1+'" y1="'+y1+'" x2="'+ex+'" y2="'+ey+'"';sx+='<line '+cd+' stroke="'+c+'" stroke-width="'+(v==='#'?1.8:1.3)+'" stroke-opacity=".9"/>';hit='<line '+cd+' stroke="#000" stroke-opacity="0" stroke-width="14" pointer-events="stroke"/>'}
+  o+='<defs><pattern id="mhat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#8a97ab" stroke-opacity=".38" stroke-width="2.2"/></pattern></defs>';
+  [ZT,ZB].forEach(Z=>Object.keys(Z).forEach(k=>{var c=Z[k],hz=(c[0]+c[1])%2===0?'<rect x="'+(X(c)-30)+'" y="'+(Y(c)-30)+'" width="60" height="60" fill="url(#mhat)"/>':'',role=Z===Ze?'e':(Z===Zs?'s':''),on=MZF&&MZF.kind===kind&&MZF.role===role&&String(MZF.z)===String(k);o+=hz+(role?'<rect class="zq'+(on?' on':'')+'" onclick="mapZ(\''+kind+'\',\''+role+'\','+k+')" x="'+(X(c)-30)+'" y="'+(Y(c)-30)+'" width="60" height="60" stroke="#8a97ab" stroke-opacity=".45"><title>Zóna '+k+(role==='e'?' – dopad: ukázat akce, které sem dopadly':' – začátek: ukázat akce, které odsud začaly')+'</title></rect>':'<rect x="'+(X(c)-30)+'" y="'+(Y(c)-30)+'" width="60" height="60" fill="none" stroke="#8a97ab" stroke-opacity=".45"/>')+'<text x="'+X(c)+'" y="'+(Y(c)+9)+'" font-size="28" font-weight="800" text-anchor="middle" fill="#8a97ab" fill-opacity=".45" pointer-events="none">'+k+'</text>'}));
+  o+='<line x1="0" x2="200" y1="195" y2="195" stroke="currentColor" stroke-width="3"/><line x1="0" x2="200" y1="130" y2="130" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" stroke-opacity=".7"/><line x1="0" x2="200" y1="260" y2="260" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" stroke-opacity=".7"/><text x="3" y="127" font-size="8" font-weight="800" fill="currentColor" fill-opacity=".7">3 m od sítě</text><text x="3" y="257" font-size="8" font-weight="800" fill="currentColor" fill-opacity=".7">3 m od sítě</text><text x="197" y="191" font-size="8" font-weight="800" text-anchor="end" fill="currentColor" fill-opacity=".7">SÍŤ</text>';
+  E.forEach((e,i)=>{var A0=e.m.ev[e.n]||[],P2=dvcPts(A0),co=P2.length>1?[mapXY(P2[0],cf[0]==='B'?'B':'T'),mapXY(P2[P2.length-1],cf[1]==='B'?'B':'T')]:null,a=Zs[e.z],b=Ze[e.x];if(!b&&!co)return;nz++;var v=EVC[e.e]?e.e:'!',c=EVC[v],sb=SB[e.u],mr=cf[1]==='T'?-1:1,
+    ex=co?co[1][0]:X(b)+cl(sb?sb[0]*mr*13+jt(i,3)*12:jt(i,3)*44,27),ey=co?co[1][1]:Y(b)+cl(sb?sb[1]*mr*13+jt(i,4)*12:jt(i,4)*44,27),j=MAPE.length,sx='',hit;MAPE.push(e);
+    if(a||co){var x1=co?co[0][0]:X(a)+cl(jt(i,1)*44,27),y1=co?co[0][1]:Y(a)+cl(jt(i,2)*44,27),sw=v==='#'?1.8:1.3,dd;
+      if(e.k==='A'&&/[TP]/.test(e.h||'')){var cc=dvArc([x1,y1],[ex,ey]);dd='M'+x1+','+y1+' Q'+cc[0].toFixed(1)+','+cc[1].toFixed(1)+' '+ex+','+ey;sx+='<path d="'+dd+'" fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-opacity=".9"/>';hit='<path d="'+dd+'" fill="none" stroke="#000" stroke-opacity="0" stroke-width="14" pointer-events="stroke"/>'}
+      else{var cd='x1="'+x1+'" y1="'+y1+'" x2="'+ex+'" y2="'+ey+'"';sx+='<line '+cd+' stroke="'+c+'" stroke-width="'+sw+'" stroke-opacity=".9"/>';hit='<line '+cd+' stroke="#000" stroke-opacity="0" stroke-width="14" pointer-events="stroke"/>'}}
     else hit='<circle cx="'+ex+'" cy="'+ey+'" r="9" fill="#000" fill-opacity="0"/>';
     sx+=shp(v,ex,ey);
     ar+='<g class="arw'+(e===SELE?' sel':'')+'" style="cursor:pointer" onclick="mapPlay('+j+')">'+sx+hit+'</g>'});
@@ -1107,33 +1110,51 @@ function dvcLive(i){var e=LST[i],a=e.m.ev[e.n],c=document.getElementById('dvcode
 function dvcSel(id,opts,cur,fn,i){var o=opts.slice();if(cur!==''&&o.indexOf(cur)<0)o.push(cur);return'<select id="'+id+'" onchange="dvcLive('+i+')" style="font:700 14px system-ui;max-width:100%">'+o.map(function(x){return'<option value="'+esc(x)+'"'+(String(x)===String(cur)?' selected':'')+'>'+esc(fn?fn(x):x)+'</option>'}).join('')+'</select>'}
 function dvcPts(a){var P=[];if(a&&a[20])String(a[20]).split(';').forEach(function(x){var q=scXY(x);if(q)P.push(q)});return P}
 var DVF=0;try{DVF=+localStorage.getItem('gp-dvflip')||0}catch(e){}
+/* Souřadnice směru: mřížka 100×100, řádky 1–50 = levá půlka hřiště, 51–100 = pravá, síť mezi nimi. DVF=1: domácí hrají na pravé půlce. */
+var ZR={4:[0,0],3:[0,1],2:[0,2],7:[1,0],8:[1,1],9:[1,2],5:[2,0],6:[2,1],1:[2,2]};
+function zPos(side,z,sub,srv){var p=ZR[z];if(!p)return null;var dist=(p[0]+.5)*16.667,fc=(p[1]+.5)*33.333,so=SB[sub];if(so){dist+=so[1]*4;fc+=so[0]*8}
+  if(srv)dist=49;dist=Math.max(.5,Math.min(49.5,dist));fc=Math.max(.5,Math.min(99.5,fc));var left=(side==='home')===(!DVF);return[left?fc:100-fc,left?50.5-dist:50.5+dist]}
+function dvDer(a){var cf=MC[a[2]];if(!cf)return null;var own=+a[0]===0?'home':'away',opp=own==='home'?'away':'home',sd=function(l){return l==='B'?own:opp},z1=+a[6],z2=+a[8];if(!(z1>0)||!(z2>0))return null;
+  var s=zPos(sd(cf[0]),z1,'',a[2]==='S'),e=zPos(sd(cf[1]),z2,String(a[11]||'').toUpperCase());return s&&e?[s,e]:null}
+function dvIsArc(a){return(a[2]==='A'&&/[TP]/.test(String(a[13]||'')))||a[2]==='E'}
+function dvArc(b,z){var dx=z[0]-b[0],dy=z[1]-b[1],L=Math.sqrt(dx*dx+dy*dy)||1,mx=(b[0]+z[0])/2,my=(b[1]+z[1])/2,nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}return[mx+nx*L*.3,my+ny*L*.3]}
+function mapXY(q,half){var L=q[1]<=50,d=Math.abs(q[1]-50.5),fc=L?q[0]:100-q[0];return half==='B'?[10+fc*1.8,200+d*3.6]:[10+(100-fc)*1.8,190-d*3.6]}
 function dvcSvg(P,o){o=o||{};var land=!!o.land,Wd=o.W||DVW,Hd=o.H||DVH,id=o.id||'dvcsvg',
-  mp=function(q){var r=DVF?101-q[1]:q[1],c=q[0];return land?[(r-.5)/100*Wd,(c-.5)/100*Hd]:[(c-.5)/100*Wd,(r-.5)/100*Hd]},pt=P.map(mp),L=function(x1,y1,x2,y2,c,w){return'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'},
+  mp=function(q){return land?[(q[1]-.5)/100*Wd,(q[0]-.5)/100*Hd]:[(q[0]-.5)/100*Wd,(q[1]-.5)/100*Hd]},pt=P.map(mp),L=function(x1,y1,x2,y2,c,w,d){return'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>'},
   n1=DVF?'hosté':'domácí',n2=DVF?'domácí':'hosté',
   sv='<svg id="'+id+'" data-w="'+Wd+'" data-h="'+Hd+'" data-land="'+(land?1:0)+'" data-auto="'+(o.auto?1:0)+'" onclick="dvcTap(event)" viewBox="-6 -6 '+(Wd+12)+' '+(Hd+12)+'" width="'+Wd+'" style="max-width:100%;background:#fff;border:1px solid #000;display:block;cursor:crosshair;touch-action:manipulation"><rect x="0" y="0" width="'+Wd+'" height="'+Hd+'" fill="#fff" stroke="#000"/>'+
-  (land?L(Wd/2,0,Wd/2,Hd,'#808080',4)+L(Wd/6,0,Wd/6,Hd,'#bbb',1)+L(Wd*5/6,0,Wd*5/6,Hd,'#bbb',1)+'<text x="5" y="13" font-size="11" fill="#888">'+n1+'</text><text x="'+(Wd-5)+'" y="13" font-size="11" fill="#888" text-anchor="end">'+n2+'</text>':
-    L(0,Hd/2,Wd,Hd/2,'#808080',4)+L(0,Hd/6,Wd,Hd/6,'#bbb',1)+L(0,Hd*5/6,Wd,Hd*5/6,'#bbb',1)+'<text x="5" y="13" font-size="11" fill="#888">'+n1+'</text><text x="5" y="'+(Hd-5)+'" font-size="11" fill="#888">'+n2+'</text>');
-  if(pt.length>1)sv+='<polyline points="'+pt.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="none" stroke="#000" stroke-width="2.4"/>'+scArrowHead(pt[0],pt[pt.length-1]);
-  if(pt.length)sv+='<circle cx="'+pt[0][0].toFixed(1)+'" cy="'+pt[0][1].toFixed(1)+'" r="5" fill="#00a000" stroke="#000"/>';
+  (land?L(Wd/2,0,Wd/2,Hd,'#808080',4)+L(Wd/3,0,Wd/3,Hd,'#777',1.4,'5 4')+L(Wd*2/3,0,Wd*2/3,Hd,'#777',1.4,'5 4')+'<text x="'+(Wd/3+3)+'" y="'+(Hd-4)+'" font-size="9" fill="#555">3 m</text><text x="'+(Wd*2/3+3)+'" y="'+(Hd-4)+'" font-size="9" fill="#555">3 m</text><text x="5" y="13" font-size="11" fill="#888">'+n1+'</text><text x="'+(Wd-5)+'" y="13" font-size="11" fill="#888" text-anchor="end">'+n2+'</text>':
+    L(0,Hd/2,Wd,Hd/2,'#808080',4)+L(0,Hd/3,Wd,Hd/3,'#777',1.4,'5 4')+L(0,Hd*2/3,Wd,Hd*2/3,'#777',1.4,'5 4')+'<text x="5" y="13" font-size="11" fill="#888">'+n1+'</text><text x="5" y="'+(Hd-5)+'" font-size="11" fill="#888">'+n2+'</text>');
+  var draw=function(pts,dash,col){var h='',b=pts[0],z=pts[pts.length-1],st=' fill="none" stroke="'+col+'" stroke-width="2.4"'+(dash?' stroke-dasharray="6 4"':'');if(pts.length<2)return h;
+    if(pts.length===2&&o.arc){var c=dvArc(b,z);h+='<path d="M'+b[0].toFixed(1)+','+b[1].toFixed(1)+' Q'+c[0].toFixed(1)+','+c[1].toFixed(1)+' '+z[0].toFixed(1)+','+z[1].toFixed(1)+'"'+st+'/>'+scArrowHead(c,z)}
+    else h+='<polyline points="'+pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'"'+st+'/>'+scArrowHead(pts.length>1?pts[pts.length-2]:b,z);return h+'<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="5" fill="'+(dash?'#fff':'#00a000')+'" stroke="'+col+'"/>'};
+  if(pt.length>1)sv+=draw(pt,false,'#000');else if(pt.length===1)sv+='<circle cx="'+pt[0][0].toFixed(1)+'" cy="'+pt[0][1].toFixed(1)+'" r="5" fill="#00a000" stroke="#000"/>';
+  else if(o.der)sv+=draw(o.der.map(mp),true,'#c2410c');
   return sv+'</svg>'}
 function dvcTap(ev){var sv=ev.currentTarget,r=sv.getBoundingClientRect(),Wd=+sv.getAttribute('data-w'),Hd=+sv.getAttribute('data-h'),land=sv.getAttribute('data-land')==='1',x=(ev.clientX-r.left)/r.width*(Wd+12)-6,y=(ev.clientY-r.top)/r.height*(Hd+12)-6,
   cl=function(v){return Math.min(100,Math.max(1,Math.ceil(v)))},col,row;
   if(land){row=cl(x/Wd*100);col=cl(y/Hd*100)}else{col=cl(x/Wd*100);row=cl(y/Hd*100)}
-  if(DVF)row=101-row;var ix=(row-1)*100+col;
+  var ix=(row-1)*100+col;
   if(DVS.s===null||DVS.e!==null){DVS.s=ix;DVS.e=null}else DVS.e=ix;
   dvcDraw();if(sv.getAttribute('data-auto')==='1'&&DVS.e!==null)dvcAuto()}
 function dvcStr(){return DVS.s===null?'':(DVS.e===null?DVS.s+'':DVS.s+';;'+DVS.e)}
+function dvIx(q){return(Math.min(100,Math.max(1,Math.round(q[1])))-1)*100+Math.min(100,Math.max(1,Math.round(q[0])))}
 function dvcDraw(){var P=[];if(DVS.s!==null)P.push(scXY(DVS.s));if(DVS.e!==null)P.push(scXY(DVS.e));
-  var m=document.getElementById('dvcsw');if(m)m.innerHTML=dvcSvg(P);var k=document.getElementById('kdsw');if(k)k.innerHTML=dvcSvg(P,{land:1,W:440,H:220,id:'kdsvg',auto:1});
-  var t=DVS.s===null?'Ťukni na hřiště: 1. ťuknutí = začátek (zelená tečka), 2. ťuknutí = konec (šipka). Další ťuknutí začíná znovu.':DVS.e===null?'Teď ťukni na místo, kam míč dopadl (konec).':'Směr nastaven. Ťuknutím do hřiště ho nakreslíš znovu.';
-  ['dvcht','kdht'].forEach(function(i){var h=document.getElementById(i);if(h)h.textContent=t})}
+  var ctx=function(e){if(!e)return{};var a=e.m.ev[e.n]||[];return{arc:dvIsArc(a),der:dvDer(a)}},cm=document.getElementById('dvcsw'),ck=document.getElementById('kdsw'),em=ctx(DVI>=0?LST[DVI]:null),ek=ctx(LST[YI]);
+  if(cm)cm.innerHTML=dvcSvg(P,em);if(ck)ck.innerHTML=dvcSvg(P,{land:1,W:440,H:220,id:'kdsvg',auto:1,arc:ek.arc,der:ek.der});
+  var t=DVS.s===null?(ek.der?'Čárkovaně oranžově je směr odvozený ze zón zapsaných v souboru (není tam přesná souřadnice). Ťukni na hřiště: 1. ťuknutí = začátek, 2. = konec – přesný směr se uloží.':'Ťukni na hřiště: 1. ťuknutí = začátek (zelená tečka), 2. ťuknutí = konec (šipka). Další ťuknutí začíná znovu.'):DVS.e===null?'Teď ťukni na místo, kam míč dopadl (konec).':'Směr nastaven. Ťuknutím do hřiště ho nakreslíš znovu.';
+  ['dvcht','kdht'].forEach(function(i){var h=document.getElementById(i);if(h)h.textContent=t});
+  var ab=document.getElementById('kdad');if(ab)ab.style.display=(DVS.s===null&&ek.der)?'':'none';
+  var tp=document.getElementById('kdtp');if(tp)tp.textContent=ek.arc?'Typ akce: oblouk (měkký úder / ulívka / nahrávka)':'Typ akce: přímý směr (tvrdý úder, podání…)'}
 function dvcAuto(){var e=LST[YI];if(!e)return;var a=e.m.ev[e.n];a[20]=dvcStr();sv();var h=document.getElementById('kdsv');if(h){h.textContent='✓ Směr uložen';setTimeout(function(){if(h)h.textContent=''},1800)}}
+function kdirUse(){var e=LST[YI];if(!e)return;var d=dvDer(e.m.ev[e.n]);if(!d)return;DVS.s=dvIx(d[0]);DVS.e=dvIx(d[1]);dvcDraw();dvcAuto()}
 function dvcFlip(){DVF=DVF?0:1;try{localStorage.setItem('gp-dvflip',DVF)}catch(e){}dvcDraw()}
-function kdirClr(){DVS.s=null;DVS.e=null;dvcDraw();var e=LST[YI];if(e){e.m.ev[e.n][20]='';sv();var h=document.getElementById('kdsv');if(h)h.textContent='✓ Směr smazán'}}
+function kdirClr(){DVS.s=null;DVS.e=null;var e=LST[YI];if(e){e.m.ev[e.n][20]='';sv()}dvcDraw();var h=document.getElementById('kdsv');if(h)h.textContent='✓ Zapsaný směr smazán'}
 function kdirLoad(){var p=$('kdp');if(!p||p.hidden)return;var e=LST[YI];if(!e){p.innerHTML='<span>Nejdřív vyber akci v seznamu.</span>';return}
   var a=e.m.ev[e.n],P=dvcPts(a);DVS.s=P.length?(P[0][1]-1)*100+P[0][0]:null;DVS.e=P.length>1?(P[P.length-1][1]-1)*100+P[P.length-1][0]:null;
-  p.innerHTML='<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;width:100%"><div id="kdsw" style="flex:none;max-width:100%"></div><div style="flex:1;min-width:210px;font-size:12px"><b>'+esc(KCAP||'')+'</b><div style="font:700 13px ui-monospace,Consolas,monospace;margin:4px 0;opacity:.9">'+esc(a[19]||'')+'</div><div id="kdht" style="opacity:.85"></div><div id="kdsv" style="color:#7CFC00;font-weight:700;min-height:18px"></div>'+
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn dg" onclick="kdirClr()">🗑 Smazat směr</button><button class="btn" title="Když je domácí tým nakreslený na opačné straně, než jak je zapsaný v DataVolley, hřiště otoč" onclick="dvcFlip()">⇅ Otočit hřiště</button></div></div></div>';dvcDraw()}
+  P.forEach(function(q,i){});if(P.length){DVS.s=(P[0][1]-1)*100+P[0][0]}
+  p.innerHTML='<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;width:100%"><div id="kdsw" style="flex:none;max-width:100%"></div><div style="flex:1;min-width:210px;font-size:12px"><b>'+esc(KCAP||'')+'</b><div style="font:700 13px ui-monospace,Consolas,monospace;margin:4px 0;opacity:.9">'+esc(a[19]||'')+'</div><div id="kdtp" style="font-weight:700;margin-bottom:3px"></div><div id="kdht" style="opacity:.85"></div><div id="kdsv" style="color:#7CFC00;font-weight:700;min-height:18px"></div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="kdad" style="display:none" onclick="kdirUse()">✓ Použít odvozený směr</button><button class="btn dg" onclick="kdirClr()">🗑 Smazat zapsaný směr</button><button class="btn" title="Když jsou domácí zapsaní na druhé půlce hřiště, než jak je to teď nakreslené, hřiště otoč" onclick="dvcFlip()">⇅ Otočit strany</button></div></div></div>';dvcDraw()}
 function dvcClr(){DVS.s=null;DVS.e=null;dvcDraw()}
 function dvc(i){var e=LST[i];if(!e)return;var a=e.m.ev[e.n]||[],raw=a[19]||'',old=!raw;DVI=i;
   var P=dvcPts(a);DVS.s=P.length?(P[0][1]-1)*100+P[0][0]:null;DVS.e=P.length>1?(P[P.length-1][1]-1)*100+P[P.length-1][0]:null;
